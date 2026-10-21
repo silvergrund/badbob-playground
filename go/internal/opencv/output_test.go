@@ -1,4 +1,4 @@
-package main
+package opencv
 
 import (
     "bytes"
@@ -15,7 +15,7 @@ func TestExclusiveOutputHasOneWinner(t *testing.T) {
     var workers sync.WaitGroup
     for i := 0; i < 8; i++ {
         workers.Go(func() {
-            if writeNewPNG(path, []byte("fixture")) == nil {
+            if WriteNewPNG(path, []byte("fixture")) == nil {
                 winners.Add(1)
             }
         })
@@ -28,14 +28,14 @@ func TestExclusiveOutputHasOneWinner(t *testing.T) {
     if err != nil {
         t.Fatal(err)
     }
-    if writeNewPNG(path, []byte("replacement")) == nil {
+    if WriteNewPNG(path, []byte("replacement")) == nil {
         t.Fatal("overwrote output")
     }
     after, err := os.ReadFile(path)
     if err != nil || !bytes.Equal(before, after) {
         t.Fatal("changed existing output")
     }
-    if writeNewPNG(filepath.Join(t.TempDir(), "wrong.jpg"), nil) == nil {
+    if WriteNewPNG(filepath.Join(t.TempDir(), "wrong.jpg"), nil) == nil {
         t.Fatal("accepted wrong extension")
     }
 }

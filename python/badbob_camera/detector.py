@@ -8,21 +8,9 @@ import numpy as np
 import onnxruntime as ort
 
 from .geometry import calculate_letterbox, decode_predictions
+from .image_contract import validate_image
 from .labels import validate_label_metadata
 from .types import Detection, Image, Letterbox, Tensor
-
-
-def validate_image(frame: object) -> Image:
-    if (
-        not isinstance(frame, np.ndarray)
-        or frame.dtype != np.uint8
-        or frame.ndim != 3
-        or frame.shape[2] != 3
-        or frame.shape[0] == 0
-        or frame.shape[1] == 0
-    ):
-        raise ValueError("Expected a nonempty uint8 BGR image with three channels")
-    return cast(Image, frame)
 
 
 def prepare_input(frame: Image) -> tuple[Tensor, Letterbox]:

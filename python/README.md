@@ -49,6 +49,7 @@ Camera use can trigger OS permission for Python or its terminal/host application
 ```text
 badbob_camera/
     types.py           # Box/Detection/FrameResult and FrameSource/Detector Protocols
+    image_contract.py  # Shared BGR image validation, independent of inference
     geometry.py        # Letterbox, clipped inverse geometry and bounded NMS
     labels.py          # Ordered UTF-8 labels and optional model names metadata
     detector.py        # Explicit CPU ONNX contract and preprocessing
@@ -61,13 +62,14 @@ badbob_camera/
 tests/
     test_core.py       # Geometry, scores, layouts and labels
     test_runtime.py    # Pairing, stop/failure and cleanup with fake sources
+    test_import_boundaries.py # Acquisition/rendering imports without ONNX Runtime
     test_output.py     # Preprocessing, concurrent writers and window fallback
     integration.py     # Owned synthetic ONNX model + real CPU/CLI integration
 requirements.txt / requirements-dev.txt / requirements-lock.txt
 pyproject.toml / LICENSE / README.md
 ```
 
-`FrameSource.read/close` separates acquisition from inference. `Detector.detect/close` separates the ONNX implementation from the runner. These small Protocols allow deterministic fakes without a camera permission prompt. Concrete immutable data classes carry geometry and detections; `FrameResult` owns an image copy with that exact image's predictions. This applies single responsibility and dependency inversion to useful boundaries without a generic plugin framework.
+`image_contract.validate_image` checks the shared BGR image contract without importing an inference backend. `FrameSource.read/close` separates acquisition from inference. `Detector.detect/close` separates the ONNX implementation from the runner. These small Protocols allow deterministic fakes without a camera permission prompt. Concrete immutable data classes carry geometry and detections; `FrameResult` owns an image copy with that exact image's predictions. This applies single responsibility and dependency inversion to useful boundaries without a generic plugin framework.
 
 `prepare_input` constructs RGB NCHW data; `calculate_letterbox` records rounded geometry; `decode_predictions` validates, unprojects and suppresses. `OnnxDetector.detect` runs only the selected CPU provider. `Runner._run` constructs the detector, validates its dry forward, acquires the source and always releases both on the worker. `LatestResult.publish/take` replaces or consumes one paired result. `annotate_frame` draws clipped boxes, `write_new_png` exclusively writes PNG bytes, and `run_camera` owns HighGUI on the main thread.
 

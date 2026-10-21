@@ -17,7 +17,15 @@ mkdir -p -- "$(dirname -- "$output")"
 if [ "$(uname -s)" = Darwin ]; then
     # An embedded usage description is required by macOS camera permission APIs.
     # Pass it to the external linker, rather than disabling cgo flag validation.
-    exec "${GO:-go}" -C "$sample_dir" build -tags "$tags" -ldflags "-extldflags=-Wl,-sectcreate,__TEXT,__info_plist,$sample_dir/Info.plist" -o "$output" .
+    # Go does not track files named only in linker flags. A fresh input path
+    # forces relinking after plist edits while retaining compiled package caches.
+    plist=$(mktemp "$(dirname -- "$output")/.badbob-camera.Info.XXXXXX")
+    trap 'rm -f -- "$plist"' EXIT
+    cp -- "$sample_dir/Info.plist" "$plist"
+    # Both Go's build flag list and the external linker flag list need quoting.
+    linker_flags="-extldflags '\"-Wl,-sectcreate,__TEXT,__info_plist,$plist\"'"
+    "${GO:-go}" -C "$sample_dir" build -tags "$tags" -ldflags "$linker_flags" -o "$output" ./cmd/badbob-camera
+    exit 0
 fi
 
-exec "${GO:-go}" -C "$sample_dir" build -tags "$tags" -o "$output" .
+exec "${GO:-go}" -C "$sample_dir" build -tags "$tags" -o "$output" ./cmd/badbob-camera

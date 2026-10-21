@@ -1,4 +1,4 @@
-package main
+package opencv
 
 import (
     "errors"
@@ -6,7 +6,8 @@ import (
     "path/filepath"
 )
 
-func writeNewPNG(path string, data []byte) (failure error) {
+// WriteNewPNG exclusively creates a PNG path and reports write, sync and close errors.
+func WriteNewPNG(path string, data []byte) (failure error) {
     if filepath.Ext(path) != ".png" {
         return errors.New("output must be a new .png file")
     }

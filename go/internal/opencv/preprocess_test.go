@@ -1,9 +1,10 @@
-package main
+package opencv
 
 import (
-    "gocv.io/x/gocv"
     "math"
     "testing"
+
+    "gocv.io/x/gocv"
 )
 
 func TestExactRGBNCHWPreprocessing(t *testing.T) {

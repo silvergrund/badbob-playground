@@ -1,4 +1,5 @@
-package main
+// Package detection validates detector geometry and class labels without native dependencies.
+package detection
 
 import (
     "errors"
@@ -21,7 +22,8 @@ type Letterbox struct {
     Width, Height, Left, Top      int
 }
 
-func letterbox(width, height int) (Letterbox, error) {
+// NewLetterbox computes the rounded resize and padding for a 640-pixel square input.
+func NewLetterbox(width, height int) (Letterbox, error) {
     if width <= 0 || height <= 0 {
         return Letterbox{}, errors.New("image dimensions must be positive")
     }
@@ -36,9 +38,10 @@ func finite(value float64) bool {
     return !math.IsNaN(value) && !math.IsInf(value, 0)
 }
 
-func unproject(box Box, transform Letterbox) (Box, error) {
+// Unproject maps a model-space box to the original image and clips it to the image.
+func Unproject(box Box, transform Letterbox) (Box, error) {
     if transform.OriginalWidth <= 0 || transform.OriginalHeight <= 0 || transform.Width <= 0 || transform.Height <= 0 || transform.Width > 640 || transform.Height > 640 || transform.Left < 0 || transform.Top < 0 || transform.Left > 640-transform.Width || transform.Top > 640-transform.Height {
-        return Box{}, errors.New("invalid letterbox geometry")
+        return Box{}, errors.New("invalid NewLetterbox geometry")
     }
 
     for _, value := range []float64{box.X, box.Y, box.Width, box.Height, box.X + box.Width, box.Y + box.Height} {
@@ -75,7 +78,8 @@ func intersectionOverUnion(a, b Box) float64 {
     return intersection / area
 }
 
-func decode(data []float32, classes, count int, transform Letterbox) ([]Detection, error) {
+// Decode validates XYWH probabilities and applies bounded, class-aware suppression.
+func Decode(data []float32, classes, count int, transform Letterbox) ([]Detection, error) {
     if classes < 1 || classes > 1024 || count < 1 || count > 100000 || len(data) != (4+classes)*count {
         return nil, errors.New("expected float32[1,4+C,N], C<=1024, N<=100000")
     }
@@ -84,7 +88,7 @@ func decode(data []float32, classes, count int, transform Letterbox) ([]Detectio
     for i := 0; i < count; i++ {
         cx, cy := float64(data[i]), float64(data[count+i])
         width, height := float64(data[2*count+i]), float64(data[3*count+i])
-        bounds, err := unproject(Box{cx - width/2, cy - height/2, width, height}, transform)
+        bounds, err := Unproject(Box{cx - width/2, cy - height/2, width, height}, transform)
         if err != nil {
             return nil, err
         }

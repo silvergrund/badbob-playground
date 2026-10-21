@@ -1,4 +1,4 @@
-module badbob.example/live-camera
+module github.com/silvergrund/badbob-playground/go
 
 go 1.27.0
 

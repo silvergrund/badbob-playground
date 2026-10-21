@@ -41,7 +41,7 @@ class SourceIntegrityTests(unittest.TestCase):
     def test_original_export_passes(self) -> None:
         result = self.verify()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn('137 source files', result.stdout)
+        self.assertIn('across 6 language tracks', result.stdout)
 
     def test_corrupted_source_is_rejected(self) -> None:
         with (self.root / 'python/badbob_camera/geometry.py').open('ab') as output:
@@ -67,10 +67,10 @@ class SourceIntegrityTests(unittest.TestCase):
         self.assert_rejected('Unsafe path')
 
     def test_symlink_replacing_source_is_rejected(self) -> None:
-        path = self.root / 'go/geometry.go'
+        path = self.root / 'go/internal/detection/geometry.go'
         path.unlink()
         path.symlink_to(self.root / 'cpp/README.md')
-        self.assert_rejected('Symlink is not allowed: go/geometry.go')
+        self.assert_rejected('Symlink is not allowed: go/internal/detection/geometry.go')
 
     @unittest.skipUnless(os.name == 'posix', 'POSIX executable permissions')
     def test_executable_bit_loss_is_rejected(self) -> None:

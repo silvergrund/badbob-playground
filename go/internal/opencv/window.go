@@ -1,6 +1,7 @@
-package main
+package opencv
 
 /*
+#cgo !customenv,!windows pkg-config: opencv4
 #cgo CXXFLAGS: --std=c++11
 #include <stdlib.h>
 #include "window_native.h"
@@ -9,8 +10,10 @@ import "C"
 
 import (
     "errors"
-    "gocv.io/x/gocv"
+    "math"
     "unsafe"
+
+    "gocv.io/x/gocv"
 )
 
 // The bridge avoids GoCV 0.43's process-global legacy exception state.
@@ -20,28 +23,28 @@ type Window struct {
     visibilityConfirmed bool
 }
 
-type visibility int
+type Visibility int
 
 const (
-    windowVisible visibility = iota
-    windowClosed
-    windowUnsupported
+    WindowVisible Visibility = iota
+    WindowClosed
+    WindowUnsupported
 )
 
-func classifyVisibility(value float64, err error, wasSupported bool) visibility {
-    if err != nil || !finite(value) || value < 0 {
+func classifyVisibility(value float64, err error, wasSupported bool) Visibility {
+    if err != nil || math.IsNaN(value) || math.IsInf(value, 0) || value < 0 {
         if wasSupported {
-            return windowClosed
+            return WindowClosed
         }
 
-        return windowUnsupported
+        return WindowUnsupported
     }
 
     if value == 0 {
-        return windowClosed
+        return WindowClosed
     }
 
-    return windowVisible
+    return WindowVisible
 }
 
 func windowError(status *C.BBWindowStatus) error {
@@ -52,7 +55,8 @@ func windowError(status *C.BBWindowStatus) error {
     return nil
 }
 
-func openWindow(name string) (*Window, error) {
+// OpenWindow must run on the main OS thread, as must every method on its result.
+func OpenWindow(name string) (*Window, error) {
     nativeName := C.CString(name)
     status := C.bb_window_open(nativeName)
     if err := windowError(&status); err != nil {
@@ -75,10 +79,10 @@ func (window *Window) PollKey() (int, error) {
     return int(status.value), windowError(&status)
 }
 
-func (window *Window) Visibility() visibility {
+func (window *Window) Visibility() Visibility {
     status := C.bb_window_visible(window.name)
     state := classifyVisibility(float64(status.value), windowError(&status), window.visibilityConfirmed)
-    if state == windowVisible {
+    if state == WindowVisible {
         window.visibilityConfirmed = true
     }
     return state

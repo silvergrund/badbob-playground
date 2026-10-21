@@ -4,12 +4,17 @@ package main
 import (
     "errors"
     "fmt"
-    "gocv.io/x/gocv"
     "math"
     "os"
     "path/filepath"
     "runtime"
     "strconv"
+
+    "github.com/silvergrund/badbob-playground/go/internal/detection"
+    "github.com/silvergrund/badbob-playground/go/internal/opencv"
+    "github.com/silvergrund/badbob-playground/go/internal/pipeline"
+
+    "gocv.io/x/gocv"
 )
 
 const usage = "Usage: badbob-camera --model detector.onnx --labels labels.txt (--image frame.png --output new.png | --camera 0)\nCamera access is explicit. Q/Escape stops the camera."
@@ -61,17 +66,14 @@ func parseOptions(arguments []string) (Options, error) {
 }
 
 func runImage(options Options, labels []string) (failure error) {
-    frame := gocv.IMRead(options.Image, gocv.IMReadColor)
-    defer frame.Close()
-    if err := checkCV("read image"); err != nil {
+    frame, err := opencv.ReadImage(options.Image)
+    if err != nil {
         return err
     }
 
-    if frame.Empty() {
-        return errors.New("cannot decode input image")
-    }
+    defer frame.Close()
 
-    model, err := loadDetector(options.Model, len(labels))
+    model, err := opencv.LoadDetector(options.Model, len(labels))
     if err != nil {
         return err
     }
@@ -82,16 +84,16 @@ func runImage(options Options, labels []string) (failure error) {
         return err
     }
 
-    if err := annotate(&frame, detections, labels); err != nil {
+    if err := opencv.Annotate(&frame, detections, labels); err != nil {
         return err
     }
 
-    encoded, err := encodePNG(frame)
+    encoded, err := opencv.EncodePNG(frame)
     if err != nil {
         return err
     }
 
-    if err := writeNewPNG(options.Output, encoded); err != nil {
+    if err := opencv.WriteNewPNG(options.Output, encoded); err != nil {
         return err
     }
 
@@ -99,21 +101,21 @@ func runImage(options Options, labels []string) (failure error) {
     return nil
 }
 
-func showResult(window CameraView, result *FrameResult, labels []string) error {
+func showResult(window CameraView, result *pipeline.FrameResult, labels []string) error {
     defer result.Close()
     if result.Err != nil {
         return result.Err
     }
 
-    if err := annotate(&result.Image, result.Detections, labels); err != nil {
+    if err := opencv.Annotate(&result.Image, result.Detections, labels); err != nil {
         return err
     }
 
     return window.Show(&result.Image)
 }
 
-func presentCamera(worker *Worker, labels []string) (failure error) {
-    window, err := openWindow("BadBob Playground - Go")
+func presentCamera(worker *pipeline.Worker, labels []string) (failure error) {
+    window, err := opencv.OpenWindow("BadBob Playground - Go")
     if err != nil {
         return err
     }
@@ -124,17 +126,17 @@ func presentCamera(worker *Worker, labels []string) (failure error) {
 
 type CameraView interface {
     PollKey() (int, error)
-    Visibility() visibility
+    Visibility() opencv.Visibility
     Show(image *gocv.Mat) error
 }
 
-func presentFrames(worker *Worker, labels []string, window CameraView) error {
+func presentFrames(worker *pipeline.Worker, labels []string, window CameraView) error {
     // Probe before pumping events: namedWindow may already display a window.
     visibilitySupported := true
     switch window.Visibility() {
-    case windowClosed:
+    case opencv.WindowClosed:
         return nil
-    case windowUnsupported:
+    case opencv.WindowUnsupported:
         reportKeyboardExit()
         visibilitySupported = false
     }
@@ -152,9 +154,9 @@ func presentFrames(worker *Worker, labels []string, window CameraView) error {
 
         if visibilitySupported {
             switch window.Visibility() {
-            case windowClosed:
+            case opencv.WindowClosed:
                 return nil
-            case windowUnsupported:
+            case opencv.WindowUnsupported:
                 reportKeyboardExit()
                 visibilitySupported = false
             }
@@ -183,7 +185,15 @@ func reportKeyboardExit() {
 }
 
 func runCamera(options Options, labels []string) error {
-    worker := startWorker(func() (FrameSource, error) { return openCamera(*options.Camera) }, func() (Detector, error) { return loadDetector(options.Model, len(labels)) })
+    source := func() (pipeline.FrameSource, error) {
+        return opencv.OpenCamera(*options.Camera)
+    }
+
+    detector := func() (pipeline.Detector, error) {
+        return opencv.LoadDetector(options.Model, len(labels))
+    }
+
+    worker := pipeline.StartWorker(source, detector)
     defer worker.Close()
     return presentCamera(worker, labels)
 }
@@ -204,7 +214,7 @@ func run(arguments []string) error {
         return err
     }
 
-    labels, err := parseLabels(string(text))
+    labels, err := detection.ParseLabels(string(text))
     if err != nil {
         return err
     }

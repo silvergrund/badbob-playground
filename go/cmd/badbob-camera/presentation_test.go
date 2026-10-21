@@ -2,22 +2,28 @@ package main
 
 import (
     "errors"
-    "gocv.io/x/gocv"
     "sync/atomic"
     "testing"
     "time"
+
+    "github.com/silvergrund/badbob-playground/go/internal/detection"
+    "github.com/silvergrund/badbob-playground/go/internal/opencv"
+    "github.com/silvergrund/badbob-playground/go/internal/pipeline"
+
+    "gocv.io/x/gocv"
 )
 
-func TestWindowVisibilityPolicy(t *testing.T) {
-    if classifyVisibility(1, nil, false) != windowVisible || classifyVisibility(0, nil, false) != windowClosed || classifyVisibility(-1, nil, false) != windowUnsupported || classifyVisibility(0, errors.New("unsupported backend"), false) != windowUnsupported {
-        t.Fatal("window closure and unsupported status must stay distinct")
-    }
+type startupDetector struct {
+    released *atomic.Int32
 }
 
-func TestConfirmedWindowBecomingUnavailableMeansClosed(t *testing.T) {
-    if classifyVisibility(-1, nil, true) != windowClosed || classifyVisibility(0, errors.New("closed"), true) != windowClosed {
-        t.Fatal("confirmed window closure would reopen instead of stopping")
-    }
+func (detector *startupDetector) Detect(_ gocv.Mat) ([]detection.Detection, error) {
+    return nil, nil
+}
+
+func (detector *startupDetector) Close() error {
+    detector.released.Add(1)
+    return nil
 }
 
 type closingStartupView struct {
@@ -34,12 +40,12 @@ func (view *closingStartupView) PollKey() (int, error) {
     return -1, nil
 }
 
-func (view *closingStartupView) Visibility() visibility {
+func (view *closingStartupView) Visibility() opencv.Visibility {
     view.reads++
     if view.reads == 1 {
-        return windowVisible
+        return opencv.WindowVisible
     }
-    return windowClosed
+    return opencv.WindowClosed
 }
 
 func (view *closingStartupView) Show(_ *gocv.Mat) error {
@@ -50,9 +56,16 @@ func (view *closingStartupView) Show(_ *gocv.Mat) error {
 func TestClosingDuringModelStartStopsBeforeCameraOrFirstFrame(t *testing.T) {
     var opened, released atomic.Int32
     started, release := make(chan struct{}), make(chan struct{})
-    worker := startWorker(
-        func() (FrameSource, error) { opened.Add(1); return nil, errors.New("camera must remain unopened") },
-        func() (Detector, error) { close(started); <-release; return &fakeDetector{released: &released}, nil },
+    worker := pipeline.StartWorker(
+        func() (pipeline.FrameSource, error) {
+            opened.Add(1)
+            return nil, errors.New("camera must remain unopened")
+        },
+        func() (pipeline.Detector, error) {
+            close(started)
+            <-release
+            return &startupDetector{released: &released}, nil
+        },
     )
     select {
     case <-started:

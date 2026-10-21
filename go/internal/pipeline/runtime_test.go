@@ -1,11 +1,14 @@
-package main
+package pipeline
 
 import (
     "errors"
-    "gocv.io/x/gocv"
     "sync/atomic"
     "testing"
     "time"
+
+    "github.com/silvergrund/badbob-playground/go/internal/detection"
+
+    "gocv.io/x/gocv"
 )
 
 type fakeSource struct {
@@ -19,7 +22,10 @@ func (source *fakeSource) NextFrame() (gocv.Mat, error) {
     }
     return gocv.NewMatWithSize(2, 2, gocv.MatTypeCV8UC3), nil
 }
-func (source *fakeSource) Close() error { source.released.Add(1); return nil }
+func (source *fakeSource) Close() error {
+    source.released.Add(1)
+    return nil
+}
 
 type fakeDetector struct {
     released *atomic.Int32
@@ -27,19 +33,22 @@ type fakeDetector struct {
     release  chan struct{}
 }
 
-func (detector *fakeDetector) Detect(_ gocv.Mat) ([]Detection, error) {
+func (detector *fakeDetector) Detect(_ gocv.Mat) ([]detection.Detection, error) {
     if detector.started != nil {
         detector.started <- struct{}{}
         <-detector.release
     }
-    return []Detection{{Bounds: Box{0, 0, 1, 1}, Label: 0, Score: .9}}, nil
+    return []detection.Detection{{Bounds: detection.Box{X: 0, Y: 0, Width: 1, Height: 1}, Label: 0, Score: .9}}, nil
 }
-func (detector *fakeDetector) Close() error { detector.released.Add(1); return nil }
+func (detector *fakeDetector) Close() error {
+    detector.released.Add(1)
+    return nil
+}
 
 func TestLatestDisposesReplacedAndRejectedResults(t *testing.T) {
     slot := &Latest{}
     first := &FrameResult{Image: gocv.NewMatWithSize(1, 1, gocv.MatTypeCV8UC3)}
-    second := &FrameResult{Image: gocv.NewMatWithSize(2, 2, gocv.MatTypeCV8UC3), Detections: []Detection{{Score: .9}}}
+    second := &FrameResult{Image: gocv.NewMatWithSize(2, 2, gocv.MatTypeCV8UC3), Detections: []detection.Detection{{Score: .9}}}
     slot.Publish(first)
     slot.Publish(second)
     if !first.Image.Closed() {
@@ -60,7 +69,7 @@ func TestLatestDisposesReplacedAndRejectedResults(t *testing.T) {
 
 func TestWorkerFailureClosesResourcesAndJoins(t *testing.T) {
     var released atomic.Int32
-    worker := startWorker(func() (FrameSource, error) { return &fakeSource{&released, true}, nil }, func() (Detector, error) { return &fakeDetector{released: &released}, nil })
+    worker := StartWorker(func() (FrameSource, error) { return &fakeSource{&released, true}, nil }, func() (Detector, error) { return &fakeDetector{released: &released}, nil })
     worker.Wait()
     if released.Load() != 2 {
         t.Fatal("resources were not closed")
@@ -75,7 +84,7 @@ func TestWorkerFailureClosesResourcesAndJoins(t *testing.T) {
 
 func TestFailedModelNeverAcquiresCamera(t *testing.T) {
     var opened atomic.Int32
-    worker := startWorker(func() (FrameSource, error) { opened.Add(1); return nil, errors.New("must not open") }, func() (Detector, error) { return nil, errors.New("bad model") })
+    worker := StartWorker(func() (FrameSource, error) { opened.Add(1); return nil, errors.New("must not open") }, func() (Detector, error) { return nil, errors.New("bad model") })
     worker.Wait()
     defer worker.Close()
     if opened.Load() != 0 {
@@ -89,7 +98,7 @@ func TestFailedModelNeverAcquiresCamera(t *testing.T) {
 func TestStopDuringInferenceRejectsLatePair(t *testing.T) {
     var released atomic.Int32
     started, release := make(chan struct{}), make(chan struct{})
-    worker := startWorker(func() (FrameSource, error) { return &fakeSource{&released, false}, nil }, func() (Detector, error) { return &fakeDetector{&released, started, release}, nil })
+    worker := StartWorker(func() (FrameSource, error) { return &fakeSource{&released, false}, nil }, func() (Detector, error) { return &fakeDetector{&released, started, release}, nil })
     select {
     case <-started:
     case <-time.After(2 * time.Second):

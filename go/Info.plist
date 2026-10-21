@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleIdentifier</key><string>ai.badbob.playground.cpp</string>
-<key>CFBundleName</key><string>BadBob Playground C++</string>
+<key>CFBundleIdentifier</key><string>ai.badbob.playground.go</string>
+<key>CFBundleName</key><string>BadBob Playground Go</string>
 <key>NSCameraUsageDescription</key><string>Use your camera locally to test your own object detection model.</string>
 </dict></plist>

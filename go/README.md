@@ -14,7 +14,7 @@ go test -race -tags 'gocv_specific_modules,gocv_dnn,gocv_imgproc,gocv_imgcodecs,
 ./format.sh
 ```
 
-`build.sh` embeds `Info.plist` on macOS to provide the camera usage description. It uses the standard external linker, without changing cgo's flag-validation rules. If your checkout path contains whitespace, copy the source to a path without whitespace before using the macOS linker helper. For Windows, use a compatible C++ compiler, GoCV's documented custom environment/DLL setup and build with the same module tags; the POSIX helper is intended for macOS/Linux shells. Those other runtime platforms have not been validated here.
+`build.sh` builds `./cmd/badbob-camera` and embeds `Info.plist` on macOS to provide the camera usage description. It uses the standard external linker, without changing cgo's flag-validation rules. A temporary plist copy beside the output forces relinking after metadata edits and is removed when the build finishes. Checkout and output paths containing spaces are supported. For Windows, use a compatible C++ compiler, GoCV's documented custom environment/DLL setup and build with the same module tags; the POSIX helper is intended for macOS/Linux shells. Those other runtime platforms have not been validated here.
 
 Keep local caches, temporary files and output on a volume of your choice by setting these before building (create the directories first):
 
@@ -35,7 +35,7 @@ export CGO_LDFLAGS="-L/path/to/opencv/lib -lopencv_core -lopencv_dnn -lopencv_im
 go test -race -tags 'customenv,gocv_specific_modules,gocv_dnn,gocv_imgproc,gocv_imgcodecs,gocv_videoio' ./...
 ```
 
-`GO` and `GOFMT` can select an SDK by absolute path. There are no global installation steps in this package. `format.sh` applies gofmt, then renders its tab stops as four spaces to follow the reference-source convention; `.editorconfig` and `.clang-format` describe the checked-in layout. Use clang-format for `window_native.cpp`/`.h`.
+`GO` and `GOFMT` can select an SDK by absolute path. There are no global installation steps in this package. `format.sh` recursively formats `cmd` and `internal` with gofmt, then renders its tab stops as four spaces to follow the reference-source convention; `.editorconfig` and `.clang-format` describe the checked-in layout. Use clang-format for `internal/opencv/window_native.cpp`/`.h`.
 
 ## Exact model contract
 
@@ -46,7 +46,7 @@ Provide your own trusted, licensed `.onnx` detector and UTF-8 `labels.txt`. Each
 - Exactly one float32 output `[1,4+C,N]`, with `C` matching the labels and `N` between 1 and 100000. Channels 0–3 are center x/y/width/height in input pixels. Remaining channels are probabilities in [0,1]. No objectness, logits, embedded NMS or `[1,N,6]` output.
 - Finite geometry and nonnegative sizes; inverse letterbox uses the actual rounded dimensions and clips to the original image. Confidence 0.25, class-aware IoU 0.45, stable score ordering, best 3000 candidates for NMS and at most 300 returned detections.
 
-The extension is not a compatibility guarantee. Core ML, classifiers, segmentation and different ONNX layouts need another adapter. `loadDetector` runs a real dry forward before the camera factory can run. OpenCV reports unsupported inputs/operators; the adapter checks output layout and values. NMS bounds postprocessing, not arbitrary graph memory/runtime. Only load trusted local models.
+The extension is not a compatibility guarantee. Core ML, classifiers, segmentation and different ONNX layouts need another adapter. `opencv.LoadDetector` runs a real dry forward before the camera factory can run. OpenCV reports unsupported inputs/operators; the adapter checks output layout and values. NMS bounds postprocessing, not arbitrary graph memory/runtime. Only load trusted local models.
 
 ## Run an image first
 
@@ -66,9 +66,26 @@ Camera access only starts with `--camera`. Camera 0 means the backend's first de
 
 ## Source and responsibilities
 
-`geometry.go` owns `letterbox`, `unproject`, `decode` and bounded class-aware NMS. `labels.go` owns `parseLabels`. `opencv_adapter.go` owns `loadDetector`, `initialize`, `prepareInput`, `Detect`, `openCamera`, `NextFrame`, annotation and PNG encoding. `runtime.go` defines small typed `FrameSource`/`Detector` interfaces, an owned `FrameResult`, a one-item `Latest` slot and `Worker`. `output.go` exclusively creates outputs. `main.go` validates options and owns offline/camera orchestration and presentation through a small `CameraView` test seam. These interfaces invert actual acquisition/inference dependencies and allow fake sources; they are not a generic plugin framework.
+One module uses the canonical path `github.com/silvergrund/badbob-playground/go`. Its packages follow the responsibilities that can grow independently:
 
-GoCV 0.43's legacy DNN/capture wrappers report exceptions through process-global state. Calling its legacy HighGUI error wrappers concurrently would share that state. The small original `window_native.cpp`/`.h` bridge returns HighGUI errors in each call instead. `window.go` narrows the C status into typed Go errors/visibility; model/camera/global-error access stays exclusively on one worker. GoCV's drawing APIs already return errors per call. Do not add independent concurrent GoCV DNN/capture users without revisiting this boundary. The bridge contains no copied GoCV implementation and changes no dependency source.
+```text
+cmd/badbob-camera/       CLI validation, image/camera composition and presentation orchestration
+internal/detection/     geometry, labels and validated detection types; no OpenCV dependency
+internal/pipeline/      FrameSource/Detector consumer interfaces, owned results, Latest and Worker
+internal/opencv/        ONNX/capture adapters, preprocessing, drawing, PNG output and HighGUI bridge
+```
+
+The command imports all three internal packages. Both `pipeline` and `opencv` import `detection`; neither imports the other. `pipeline` uses GoCV's image type while its acquisition and inference interfaces accept concrete adapters or test fakes. Go's `internal` boundary keeps these implementation packages within this module's source tree.
+
+`detection.NewLetterbox`, `Unproject`, `Decode` and `ParseLabels` implement the model's geometry and label contract. `pipeline.StartWorker` owns initialization, sequential capture/inference and cleanup; `Latest` transfers paired image/prediction ownership. `opencv.LoadDetector`, `OpenCamera`, `ReadImage`, `Annotate`, `EncodePNG`, `WriteNewPNG` and `OpenWindow` implement the native and filesystem boundaries. The command owns a narrow `CameraView` consumer interface for presentation tests. These interfaces invert actual acquisition/inference dependencies and allow fake sources; they are not a generic plugin framework.
+
+Pure geometry and label tests require only Go, with no OpenCV installation, native compiler or build tags:
+
+```bash
+CGO_ENABLED=0 go test ./internal/detection
+```
+
+GoCV 0.43's legacy DNN/capture wrappers report exceptions through process-global state. Calling its legacy HighGUI error wrappers concurrently would share that state. The small original `internal/opencv/window_native.cpp`/`.h` bridge returns HighGUI errors in each call instead. `internal/opencv/window.go` narrows the C status into typed Go errors/visibility; model/camera/global-error access stays exclusively on one worker. GoCV's drawing APIs already return errors per call. Do not add independent concurrent GoCV DNN/capture users without revisiting this boundary. The bridge contains no copied GoCV implementation and changes no dependency source.
 
 One worker initializes the model, acquires a camera, captures and infers sequentially. It owns each image until it publishes that image and its predictions together. Publishing replaces and closes the one pending result; `Take` transfers ownership to the UI, which closes it after display. Stop clears/closes the slot, rejects/disposes late results and waits for the goroutine. Camera/model cleanup runs on the worker, including initialization/read/inference failures. Device/backend frame buffering is outside the sample's one-item queue.
 

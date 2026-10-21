@@ -1,17 +1,21 @@
-package main
+// Package opencv adapts native inference, capture, presentation and image output.
+package opencv
 
 import (
     "errors"
     "fmt"
-    "gocv.io/x/gocv"
     "image"
     "image/color"
     "math"
     "os"
     "path/filepath"
+
+    "github.com/silvergrund/badbob-playground/go/internal/detection"
+
+    "gocv.io/x/gocv"
 )
 
-type OpenCVDetector struct {
+type Detector struct {
     network gocv.Net
     classes int
 }
@@ -26,7 +30,8 @@ func checkCV(operation string) error {
     return nil
 }
 
-func loadDetector(path string, classes int) (*OpenCVDetector, error) {
+// LoadDetector validates a trusted ONNX model with a real dry forward.
+func LoadDetector(path string, classes int) (*Detector, error) {
     info, err := os.Stat(path)
     if err != nil || !info.Mode().IsRegular() || filepath.Ext(path) != ".onnx" || classes < 1 || classes > 1024 {
         return nil, errors.New("provide an existing .onnx file and 1-1024 labels")
@@ -40,7 +45,7 @@ func loadDetector(path string, classes int) (*OpenCVDetector, error) {
         return nil, err
     }
 
-    model := &OpenCVDetector{network, classes}
+    model := &Detector{network, classes}
     if err := model.initialize(); err != nil {
         _ = model.Close()
         return nil, err
@@ -49,7 +54,7 @@ func loadDetector(path string, classes int) (*OpenCVDetector, error) {
     return model, nil
 }
 
-func (model *OpenCVDetector) initialize() error {
+func (model *Detector) initialize() error {
     if model.network.Empty() {
         return errors.New("ONNX network has no layers")
     }
@@ -85,7 +90,7 @@ func (model *OpenCVDetector) initialize() error {
     return err
 }
 
-func (model *OpenCVDetector) Detect(image gocv.Mat) ([]Detection, error) {
+func (model *Detector) Detect(image gocv.Mat) ([]detection.Detection, error) {
     blob, transform, err := prepareInput(image)
     if err != nil {
         return nil, err
@@ -115,50 +120,51 @@ func (model *OpenCVDetector) Detect(image gocv.Mat) ([]Detection, error) {
         return nil, err
     }
 
-    return decode(data, model.classes, shape[2], transform)
+    return detection.Decode(data, model.classes, shape[2], transform)
 }
 
-func (model *OpenCVDetector) Close() error {
+func (model *Detector) Close() error {
     return model.network.Close()
 }
 
-func prepareInput(frame gocv.Mat) (gocv.Mat, Letterbox, error) {
+func prepareInput(frame gocv.Mat) (gocv.Mat, detection.Letterbox, error) {
     if frame.Closed() || frame.Empty() || frame.Type() != gocv.MatTypeCV8UC3 {
-        return gocv.Mat{}, Letterbox{}, errors.New("expected a nonempty 8-bit BGR image")
+        return gocv.Mat{}, detection.Letterbox{}, errors.New("expected a nonempty 8-bit BGR image")
     }
 
-    transform, err := letterbox(frame.Cols(), frame.Rows())
+    transform, err := detection.NewLetterbox(frame.Cols(), frame.Rows())
     if err != nil {
-        return gocv.Mat{}, Letterbox{}, err
+        return gocv.Mat{}, detection.Letterbox{}, err
     }
 
     resized := gocv.NewMat()
     defer resized.Close()
     if err := gocv.Resize(frame, &resized, image.Pt(transform.Width, transform.Height), 0, 0, gocv.InterpolationLinear); err != nil {
-        return gocv.Mat{}, Letterbox{}, err
+        return gocv.Mat{}, detection.Letterbox{}, err
     }
 
     padded := gocv.NewMat()
     defer padded.Close()
     err = gocv.CopyMakeBorder(resized, &padded, transform.Top, 640-transform.Height-transform.Top, transform.Left, 640-transform.Width-transform.Left, gocv.BorderConstant, color.RGBA{114, 114, 114, 255})
     if err != nil {
-        return gocv.Mat{}, Letterbox{}, err
+        return gocv.Mat{}, detection.Letterbox{}, err
     }
 
     blob := gocv.BlobFromImage(padded, 1.0/255, image.Pt(640, 640), gocv.NewScalar(0, 0, 0, 0), true, false)
     if err := checkCV("prepare float32 blob"); err != nil {
         _ = blob.Close()
-        return gocv.Mat{}, Letterbox{}, err
+        return gocv.Mat{}, detection.Letterbox{}, err
     }
 
     return blob, transform, nil
 }
 
-type OpenCVCamera struct {
+type Camera struct {
     capture *gocv.VideoCapture
 }
 
-func openCamera(index int) (*OpenCVCamera, error) {
+// OpenCamera acquires an explicitly selected device and transfers ownership to the caller.
+func OpenCamera(index int) (*Camera, error) {
     capture, err := gocv.VideoCaptureDevice(index)
     if err != nil {
         if capture != nil {
@@ -178,10 +184,10 @@ func openCamera(index int) (*OpenCVCamera, error) {
         return nil, errors.New("cannot open camera; check index, permissions and backend")
     }
 
-    return &OpenCVCamera{capture}, nil
+    return &Camera{capture}, nil
 }
 
-func (camera *OpenCVCamera) NextFrame() (gocv.Mat, error) {
+func (camera *Camera) NextFrame() (gocv.Mat, error) {
     frame := gocv.NewMat()
     read := camera.capture.Read(&frame)
     if err := checkCV("read camera"); err != nil {
@@ -197,11 +203,12 @@ func (camera *OpenCVCamera) NextFrame() (gocv.Mat, error) {
     return frame, nil
 }
 
-func (camera *OpenCVCamera) Close() error {
+func (camera *Camera) Close() error {
     return camera.capture.Close()
 }
 
-func annotate(frame *gocv.Mat, detections []Detection, labels []string) error {
+// Annotate draws validated detections and their class names onto a BGR image.
+func Annotate(frame *gocv.Mat, detections []detection.Detection, labels []string) error {
     for _, detection := range detections {
         b := detection.Bounds
         left := max(0, min(frame.Cols()-1, int(math.Floor(b.X))))
@@ -221,7 +228,8 @@ func annotate(frame *gocv.Mat, detections []Detection, labels []string) error {
     return nil
 }
 
-func encodePNG(frame gocv.Mat) ([]byte, error) {
+// EncodePNG returns owned bytes without retaining the image or native encoding buffer.
+func EncodePNG(frame gocv.Mat) ([]byte, error) {
     buffer, err := gocv.IMEncode(gocv.PNGFileExt, frame)
     if buffer != nil {
         defer buffer.Close()

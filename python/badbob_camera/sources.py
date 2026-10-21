@@ -4,7 +4,7 @@ from pathlib import Path
 
 import cv2
 
-from .detector import validate_image
+from .image_contract import validate_image
 from .types import Image
 
 

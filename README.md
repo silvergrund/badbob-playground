@@ -2,6 +2,8 @@
 
 Run your own object detector on a photo or a live camera feed. Choose one of six small, independent examples.
 
+**[Read the Playground guides on badbob.ai →](https://badbob.ai/playground/)**
+
 ## Get started
 
 ```sh
@@ -24,11 +26,13 @@ Bring your own model and, for ONNX, a labels file. Each example explains the mod
 
 Try a photo first in the ONNX examples. The camera starts only when you explicitly choose it. Photos, models and camera frames are processed locally.
 
-[Visual walkthroughs](https://badbob.ai/playground/) are available if you prefer to follow a guide. The code runs independently; no BadBob account is required.
+The code runs independently; no BadBob account is required.
 
 ## Tests
 
 Each example's README includes its test command. Tests use generated data or fake cameras, so they do not need a physical camera. Check your own model and camera on the machine you plan to use.
+
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

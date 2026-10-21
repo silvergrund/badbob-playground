@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "website_repository": "https://github.com/silvergrund/BadBobAstro",
-  "website_commit": "823f1b3b4a82806d6d57b736ddf5c8d935c99568",
+  "website_commit": "0a47df374bf04b336caa8904dfedc86748441f3a",
   "archive_directory": "public/examples",
   "tracks": [
     {
@@ -315,7 +315,7 @@
     {
       "language": "python",
       "archive": "badbob-playground-python.zip",
-      "sha256": "ad5a74c58c88352a635bf318bef4b40367b6048be91c6d04c41817d514a6cb03",
+      "sha256": "ce1e07db8f6cc44b0f49a9181c7343b17f4a79625c542692ca11c728613caf92",
       "files": [
         {
           "path": "python/LICENSE",
@@ -327,8 +327,8 @@
         {
           "path": "python/README.md",
           "archive_entry": "badbob-playground-python/README.md",
-          "sha256": "6903f3b1f78568fe191519d7b84967ec52c27ba2afd13fd1ceb2fd4dca08fdad",
-          "size": 10956,
+          "sha256": "1408f55a16a2ba1d426796fce013513d7f98b8be34c311977cc3c639b97886cc",
+          "size": 11227,
           "mode": "0644"
         },
         {
@@ -355,8 +355,8 @@
         {
           "path": "python/badbob_camera/detector.py",
           "archive_entry": "badbob-playground-python/badbob_camera/detector.py",
-          "sha256": "5c0e3a8a3a0eb4795a7ecf0c8ee59cecf46c05368dd30e930f438b9e7990a1d6",
-          "size": 4045,
+          "sha256": "ab63ece71b01af1f2b975be46a79a7629f8a50cec859e777b8c725b90e13e8c9",
+          "size": 3715,
           "mode": "0644"
         },
         {
@@ -364,6 +364,13 @@
           "archive_entry": "badbob-playground-python/badbob_camera/geometry.py",
           "sha256": "0e16cd332e3a9ac0dc0d3996adf1c1334d8dbb0cde4fb9ce3c9cf61f54bb13ec",
           "size": 4810,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/image_contract.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/image_contract.py",
+          "sha256": "edde244f083d8faac4cdbe9a78639fa6c266aa256fa44dd59c2c6a3dd3a8eedb",
+          "size": 525,
           "mode": "0644"
         },
         {
@@ -376,8 +383,8 @@
         {
           "path": "python/badbob_camera/presentation.py",
           "archive_entry": "badbob-playground-python/badbob_camera/presentation.py",
-          "sha256": "17b675dc20a14a83c1977b0c000b4f902450d2334b3bfba279cf6c2f7f7dd783",
-          "size": 1537,
+          "sha256": "8381a1d77f683bc90c1c4eb5ff0197b9b5f3b186b68d739b711d9f3d788f16ca",
+          "size": 1543,
           "mode": "0644"
         },
         {
@@ -390,8 +397,8 @@
         {
           "path": "python/badbob_camera/sources.py",
           "archive_entry": "badbob-playground-python/badbob_camera/sources.py",
-          "sha256": "0ebcaeb3498380a50554b30bcecc893570e48b89ca276c72856f6d6ed99fdb8e",
-          "size": 1420,
+          "sha256": "5afe40f280862fa5c666066a9a998fcde2d04c33ae1c12610ef0fc42a3134a51",
+          "size": 1426,
           "mode": "0644"
         },
         {
@@ -448,6 +455,13 @@
           "archive_entry": "badbob-playground-python/tests/test_core.py",
           "sha256": "520c4f3489172774a0b95f29567b3365b73f722496a95abaa22291cb2604cae8",
           "size": 4541,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/test_import_boundaries.py",
+          "archive_entry": "badbob-playground-python/tests/test_import_boundaries.py",
+          "sha256": "18f08ae5161ffb39fb6c984d1c1cbb894f99fbb7aa13e2d1c299f0304098a547",
+          "size": 1449,
           "mode": "0644"
         },
         {
@@ -672,7 +686,7 @@
     {
       "language": "rust",
       "archive": "badbob-playground-rust.zip",
-      "sha256": "41c493231315df019e6c460f36acdea6e50ba4e543dc1b250907118cf29f5bcd",
+      "sha256": "ef3e3b38db03006a3fc6a3faea3fd8143190e9dd03cbc7f7921eebc57f57e7c6",
       "files": [
         {
           "path": "rust/Cargo.lock",
@@ -691,8 +705,8 @@
         {
           "path": "rust/Info.plist",
           "archive_entry": "badbob-playground-rust/Info.plist",
-          "sha256": "6642161b3cffd80c2de79a528a91b3ed7c5ca8215637dd2897fd40dbbb216380",
-          "size": 435,
+          "sha256": "a9032fb8abaa6643d0c4aab013890039b06f4d21a2bd8554286924066916e9c8",
+          "size": 437,
           "mode": "0644"
         },
         {
@@ -826,7 +840,7 @@
     {
       "language": "go",
       "archive": "badbob-playground-go.zip",
-      "sha256": "121722b7ac5048d25f47272a43f35029a3a09747bbabdcb30f8dc88d1ddc05f0",
+      "sha256": "dd9db4f9746b18fad38691fb5988d3a08140d3a86bc515943737df5db7559019",
       "files": [
         {
           "path": "go/.clang-format",
@@ -845,8 +859,8 @@
         {
           "path": "go/Info.plist",
           "archive_entry": "badbob-playground-go/Info.plist",
-          "sha256": "6642161b3cffd80c2de79a528a91b3ed7c5ca8215637dd2897fd40dbbb216380",
-          "size": 435,
+          "sha256": "95be070b74143f222398ae4aca45ad42bfea0513f91f2edd122ff9db70e7291a",
+          "size": 433,
           "mode": "0644"
         },
         {
@@ -859,43 +873,50 @@
         {
           "path": "go/README.md",
           "archive_entry": "badbob-playground-go/README.md",
-          "sha256": "69f9ed90b7f3e5f17321371259df83f956e845f680d1dccd2b1b7fda03170ce6",
-          "size": 9455,
+          "sha256": "297c40d5f2e89a89639c1e7dfa784d4e98ee7e9da6b78cb11ff319d4bd1ca45b",
+          "size": 10639,
           "mode": "0644"
         },
         {
           "path": "go/build.sh",
           "archive_entry": "badbob-playground-go/build.sh",
-          "sha256": "61fbbc5ce196a9daf4936f56b099de6841cc42c6e6e19e045525f33a531a25a3",
-          "size": 876,
+          "sha256": "251fe9d5c7cbd49ca62264210f10423a325d693c0da104c8f52f4d6f5be89969",
+          "size": 1331,
           "mode": "0755"
+        },
+        {
+          "path": "go/cmd/badbob-camera/main.go",
+          "archive_entry": "badbob-playground-go/cmd/badbob-camera/main.go",
+          "sha256": "abce642ea4ddf4736700050824fce96e121e4974508fe4218ed55fe57101dbdc",
+          "size": 6414,
+          "mode": "0644"
+        },
+        {
+          "path": "go/cmd/badbob-camera/options_test.go",
+          "archive_entry": "badbob-playground-go/cmd/badbob-camera/options_test.go",
+          "sha256": "959dc85dca06dbe6478fb95993131309f231d8a5157b032cf68a7bfef9a6d0c4",
+          "size": 1058,
+          "mode": "0644"
+        },
+        {
+          "path": "go/cmd/badbob-camera/presentation_test.go",
+          "archive_entry": "badbob-playground-go/cmd/badbob-camera/presentation_test.go",
+          "sha256": "5ced0d460f08ac69db26c7ef3d1b730e4d9f7ca1da3a010e7233f2bfbf273b38",
+          "size": 2314,
+          "mode": "0644"
         },
         {
           "path": "go/format.sh",
           "archive_entry": "badbob-playground-go/format.sh",
-          "sha256": "3dc4d8a3ade2a9dd0f6673d05b4c28631bfc73fef8d94c3bc0e22648a60872dc",
-          "size": 301,
+          "sha256": "7a3231956a0d6b4e10945929baa32b218f4a52cd43723980fe0403935478db53",
+          "size": 408,
           "mode": "0755"
-        },
-        {
-          "path": "go/geometry.go",
-          "archive_entry": "badbob-playground-go/geometry.go",
-          "sha256": "c4e21ce054e13b2e16c8ebf143cefe50ae46ef0879e1c5a284bcc4ebd98e7308",
-          "size": 4445,
-          "mode": "0644"
-        },
-        {
-          "path": "go/geometry_test.go",
-          "archive_entry": "badbob-playground-go/geometry_test.go",
-          "sha256": "3c12bd102b95c7c10322d2779370f2b8609862b22adcd5cc2d6862c83a8c86d8",
-          "size": 2635,
-          "mode": "0644"
         },
         {
           "path": "go/go.mod",
           "archive_entry": "badbob-playground-go/go.mod",
-          "sha256": "844d3b4c2bc081b659b8ed3e365da53b306d984c8c576e8fc31f85a226c33227",
-          "size": 77,
+          "sha256": "c026a1643316f6039fda9276ca00c32aba2e3e8c3cbeebe7ebda01936890d6c8",
+          "size": 94,
           "mode": "0644"
         },
         {
@@ -913,94 +934,108 @@
           "mode": "0644"
         },
         {
-          "path": "go/labels.go",
-          "archive_entry": "badbob-playground-go/labels.go",
-          "sha256": "ab1c6022218a6fbca333db13111f454e847681601375e7b58364f9bb06fed4b8",
-          "size": 910,
+          "path": "go/internal/detection/geometry.go",
+          "archive_entry": "badbob-playground-go/internal/detection/geometry.go",
+          "sha256": "5cfa8fedae61414d897ca153c83587e7e4e59a341cd75458e17b7800e1370d6a",
+          "size": 4807,
           "mode": "0644"
         },
         {
-          "path": "go/main.go",
-          "archive_entry": "badbob-playground-go/main.go",
-          "sha256": "2b9688268244a31812d47cef151bb8e99e8df4721343db9633b6aca702bdf5e2",
-          "size": 6104,
+          "path": "go/internal/detection/geometry_test.go",
+          "archive_entry": "badbob-playground-go/internal/detection/geometry_test.go",
+          "sha256": "4edfc7dcf2e85fe0e9f0917adcf493b3c7a9e0b2ca020b90a59236c6fd43447d",
+          "size": 2193,
           "mode": "0644"
         },
         {
-          "path": "go/opencv_adapter.go",
-          "archive_entry": "badbob-playground-go/opencv_adapter.go",
-          "sha256": "23472e0785e4b8a54165070362238059960f5d1ef20e2fbb5c3fccb52540b238",
-          "size": 6774,
+          "path": "go/internal/detection/labels.go",
+          "archive_entry": "badbob-playground-go/internal/detection/labels.go",
+          "sha256": "f3b4cbef86eab02e54749f5e4cf5bad980ec9a18b276784628cef46694462610",
+          "size": 990,
           "mode": "0644"
         },
         {
-          "path": "go/options_test.go",
-          "archive_entry": "badbob-playground-go/options_test.go",
-          "sha256": "959dc85dca06dbe6478fb95993131309f231d8a5157b032cf68a7bfef9a6d0c4",
-          "size": 1058,
+          "path": "go/internal/detection/labels_test.go",
+          "archive_entry": "badbob-playground-go/internal/detection/labels_test.go",
+          "sha256": "51b20086ad52a9a99b320d30b301e8a745e3aa8fb89f0bace7ce7d335b07a87a",
+          "size": 495,
           "mode": "0644"
         },
         {
-          "path": "go/output.go",
-          "archive_entry": "badbob-playground-go/output.go",
-          "sha256": "d5121c91abd9cbcce879ed2dd227067b6e98da2e0655599d95964f15e35f27ff",
-          "size": 523,
+          "path": "go/internal/opencv/image.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/image.go",
+          "sha256": "3fb6c7ee666d5332e28f575a4546e029f70efec228a7ca2201ea6c81e0c48060",
+          "size": 507,
           "mode": "0644"
         },
         {
-          "path": "go/output_test.go",
-          "archive_entry": "badbob-playground-go/output_test.go",
-          "sha256": "cb42db1a59b6a0fde67d3ac75e2dbcf700c8fbd851864c7aad00107aafc0d45b",
-          "size": 984,
+          "path": "go/internal/opencv/opencv_adapter.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/opencv_adapter.go",
+          "sha256": "05d5c3f837dbea8141d7953ae6da083d962da84088720004969bd96909fd569b",
+          "size": 7298,
           "mode": "0644"
         },
         {
-          "path": "go/preprocess_test.go",
-          "archive_entry": "badbob-playground-go/preprocess_test.go",
-          "sha256": "1cf0740c50f662f08519e16dec676f55755f04c9b9f6dc4bf234698b871ab2e4",
-          "size": 978,
+          "path": "go/internal/opencv/output.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/output.go",
+          "sha256": "40f3f23d9b3a8fd4648fbaa93787bee329021ad7a34139ec713b4ebe7a0d70ba",
+          "size": 613,
           "mode": "0644"
         },
         {
-          "path": "go/runtime.go",
-          "archive_entry": "badbob-playground-go/runtime.go",
-          "sha256": "a2cc4085561ae82f2187e489df0881b70881a8228c6d0ee3eb41238a86fff0ab",
-          "size": 3711,
+          "path": "go/internal/opencv/output_test.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/output_test.go",
+          "sha256": "94229f55f425b8f44a827cb3e2a3e401927072dbfc1174732a41b658e7064fe5",
+          "size": 986,
           "mode": "0644"
         },
         {
-          "path": "go/runtime_test.go",
-          "archive_entry": "badbob-playground-go/runtime_test.go",
-          "sha256": "ce1c81144fa13a36730ec3335fb41088a7c2f855cbeea68be1a096d153b37958",
-          "size": 3985,
+          "path": "go/internal/opencv/preprocess_test.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/preprocess_test.go",
+          "sha256": "09a7fc37dabfd493bd852c065adf3aa1a53c831118c2bad115f43ef3aa6a52f3",
+          "size": 981,
           "mode": "0644"
         },
         {
-          "path": "go/window.go",
-          "archive_entry": "badbob-playground-go/window.go",
-          "sha256": "540f2116c47e7c9f6f067b734fd0304662a1ca1e6c4efae42ce5a1d16e64e98e",
-          "size": 2226,
+          "path": "go/internal/opencv/window.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/window.go",
+          "sha256": "1c8439ac30150e99968913a5fb1d915031f1c9e709b94f0b8ca75f72921f80f5",
+          "size": 2394,
           "mode": "0644"
         },
         {
-          "path": "go/window_native.cpp",
-          "archive_entry": "badbob-playground-go/window_native.cpp",
+          "path": "go/internal/opencv/window_native.cpp",
+          "archive_entry": "badbob-playground-go/internal/opencv/window_native.cpp",
           "sha256": "1b3786c4b408f50a4fb65d7b82aeb0a9e0616ebd83f8f4e740f182a8e9d4300e",
           "size": 1593,
           "mode": "0644"
         },
         {
-          "path": "go/window_native.h",
-          "archive_entry": "badbob-playground-go/window_native.h",
+          "path": "go/internal/opencv/window_native.h",
+          "archive_entry": "badbob-playground-go/internal/opencv/window_native.h",
           "sha256": "fbc681c0559cca6814c2de9a77b1eedc812456d05066a8a910b01ac079f5641a",
           "size": 483,
           "mode": "0644"
         },
         {
-          "path": "go/window_test.go",
-          "archive_entry": "badbob-playground-go/window_test.go",
-          "sha256": "416f5aba98a2547cfc74c98b8867010a90c7d713cde01d23ef0107688d2c7342",
-          "size": 2399,
+          "path": "go/internal/opencv/window_test.go",
+          "archive_entry": "badbob-playground-go/internal/opencv/window_test.go",
+          "sha256": "26b38b572efbab4a041bb8446a98feabe69ae78ffe938373424adbd445248376",
+          "size": 732,
+          "mode": "0644"
+        },
+        {
+          "path": "go/internal/pipeline/runtime.go",
+          "archive_entry": "badbob-playground-go/internal/pipeline/runtime.go",
+          "sha256": "59f80cbfc769f5b9dedf77b7e7eda1cc7b34625257a7f587ea44c97b4d4ff8e1",
+          "size": 4459,
+          "mode": "0644"
+        },
+        {
+          "path": "go/internal/pipeline/runtime_test.go",
+          "archive_entry": "badbob-playground-go/internal/pipeline/runtime_test.go",
+          "sha256": "5b27a03c5174c1418fb150d572c9284870bdaa1fa825d037ea52c6d546aacc78",
+          "size": 4135,
           "mode": "0644"
         }
       ]

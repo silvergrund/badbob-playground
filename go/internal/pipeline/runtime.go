@@ -1,25 +1,32 @@
-package main
+// Package pipeline owns sequential acquisition/inference and the latest paired result.
+package pipeline
 
 import (
     "errors"
-    "gocv.io/x/gocv"
     "sync"
     "sync/atomic"
+
+    "github.com/silvergrund/badbob-playground/go/internal/detection"
+
+    "gocv.io/x/gocv"
 )
 
+// FrameSource transfers ownership of each acquired image to its caller.
 type FrameSource interface {
     NextFrame() (gocv.Mat, error)
     Close() error
 }
 
+// Detector borrows an image for inference; the caller retains image ownership.
 type Detector interface {
-    Detect(image gocv.Mat) ([]Detection, error)
+    Detect(image gocv.Mat) ([]detection.Detection, error)
     Close() error
 }
 
+// FrameResult owns an image and its matching predictions, or a terminal error.
 type FrameResult struct {
     Image      gocv.Mat
-    Detections []Detection
+    Detections []detection.Detection
     Err        error
 }
 
@@ -29,6 +36,7 @@ func (result *FrameResult) Close() {
     }
 }
 
+// Latest retains at most one result, disposing replacements and late publications.
 type Latest struct {
     mutex   sync.Mutex
     pending *FrameResult
@@ -68,13 +76,16 @@ func (slot *Latest) Close() {
     }
 }
 
+// Worker owns its adapters until acquisition/inference and cleanup have completed.
 type Worker struct {
     stopped atomic.Bool
     done    chan struct{}
     results Latest
 }
 
-func startWorker(source func() (FrameSource, error), detector func() (Detector, error)) *Worker {
+// StartWorker validates the detector before acquiring a source, then processes frames.
+// Close always joins the worker; an active native call can delay shutdown.
+func StartWorker(source func() (FrameSource, error), detector func() (Detector, error)) *Worker {
     worker := &Worker{done: make(chan struct{})}
     go func() {
         defer close(worker.done)

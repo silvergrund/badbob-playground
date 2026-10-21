@@ -1,4 +1,4 @@
-package main
+package detection
 
 import (
     "errors"
@@ -7,7 +7,8 @@ import (
     "unicode/utf8"
 )
 
-func parseLabels(text string) ([]string, error) {
+// ParseLabels validates class names and preserves the model output order.
+func ParseLabels(text string) ([]string, error) {
     if !utf8.ValidString(text) {
         return nil, errors.New("labels must be valid UTF-8")
     }
