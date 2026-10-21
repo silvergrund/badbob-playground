@@ -16,7 +16,7 @@ npm run preview -- --port 4176
 
 Open the local URL printed by Vite. `npm run dev` starts the source development server. Production output is `dist/`; preview serves that built output. Do not open `index.html` through `file://`: workers and WebAssembly assets need an HTTP origin. Camera access requires HTTPS or localhost.
 
-`BADBOB_BUILD_DIR=/absolute/path/to/artifacts npm run build` places production output and Vite's cache below that directory; pass the same variable to `npm run preview`. On Johan's machine, use `/Volumes/DiceScoreDev/BuildArtifacts/BadBobPlaygroundLanguages/javascript` and keep npm's cache/dependencies on that external volume. Neither dependencies nor build output belong in a source archive.
+To choose a different output folder, set `BADBOB_BUILD_DIR` to an absolute path for both `npm run build` and `npm run preview`. The default `dist/` works without any extra configuration.
 
 A current browser must support module workers, ImageBitmap transfer, worker OffscreenCanvas 2D and WebAssembly SIMD. The sample deliberately uses one WASM thread, so it does not require cross-origin isolation or SharedArrayBuffer. No WebGPU or WebNN path is claimed.
 
@@ -122,7 +122,7 @@ Locally verified with Node 26.4.0/npm 11.18.0 on Apple Silicon. The separate bro
 
 Use one clear responsibility per function, descriptive English names, concrete boundary types, early returns and a blank line between logical stages/methods. Run the included four-space Prettier configuration. Keep guide snippets identical to the source app.
 
-Application source is MIT, copyright Johan Silvergrund. ONNX Runtime Web and its compiled runtime assets are Microsoft's third-party implementation, not original BadBob code. Matching upstream license/notices are retained in `public/notices/` and copied into builds; upstream headers remain under their own licenses. Vite/TypeScript/tsx/Prettier and transitive packages retain their own licenses. Trained models and label datasets require their own permissions and are not part of this source distribution.
+Application source is [MIT licensed](LICENSE). ONNX Runtime Web and its compiled runtime assets are Microsoft's third-party implementation, not original BadBob code. Matching upstream license/notices are retained in `public/notices/` and copied into builds; upstream headers remain under their own licenses. Vite/TypeScript/tsx/Prettier and transitive packages retain their own licenses. Trained models and label datasets require their own permissions and are not part of this source distribution.
 
 APIs and packaging were checked against the primary documentation:
 

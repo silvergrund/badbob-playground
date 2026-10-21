@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "website_repository": "https://github.com/silvergrund/BadBobAstro",
-  "website_commit": "9585323e54c87d92fbcbb34acf12c26bdbbe317f",
+  "website_commit": "823f1b3b4a82806d6d57b736ddf5c8d935c99568",
   "archive_directory": "public/examples",
   "tracks": [
     {
@@ -315,7 +315,7 @@
     {
       "language": "python",
       "archive": "badbob-playground-python.zip",
-      "sha256": "45db3c8f7cd3c9d11d544e541a5cb03f5fea972294f1c5c1c9cad4a834d447f5",
+      "sha256": "ad5a74c58c88352a635bf318bef4b40367b6048be91c6d04c41817d514a6cb03",
       "files": [
         {
           "path": "python/LICENSE",
@@ -327,8 +327,8 @@
         {
           "path": "python/README.md",
           "archive_entry": "badbob-playground-python/README.md",
-          "sha256": "274134d8242224253c93f920ffe1d86d2aed3e419c86fd94175ecc12edc13035",
-          "size": 11894,
+          "sha256": "6903f3b1f78568fe191519d7b84967ec52c27ba2afd13fd1ceb2fd4dca08fdad",
+          "size": 10956,
           "mode": "0644"
         },
         {
@@ -469,7 +469,7 @@
     {
       "language": "javascript",
       "archive": "badbob-playground-javascript.zip",
-      "sha256": "31ee116127a214869a2efd94793eaa958d5951b46612e634a1f62bb5ca36837b",
+      "sha256": "404669a418a480d480946716a5073ce8753059e186abfe1c4cbb627dd309c80f",
       "files": [
         {
           "path": "javascript/.prettierignore",
@@ -495,8 +495,8 @@
         {
           "path": "javascript/README.md",
           "archive_entry": "badbob-playground-javascript/README.md",
-          "sha256": "f620ee2f04097a8a9b1510ed4a7dcc2a05092c987cb4540b63f6c571d9d86081",
-          "size": 13713,
+          "sha256": "88d4c9b811940c15c75b179fe8ea510eb90305bfee8f8ed58a441151b6236db1",
+          "size": 13496,
           "mode": "0644"
         },
         {
@@ -672,7 +672,7 @@
     {
       "language": "rust",
       "archive": "badbob-playground-rust.zip",
-      "sha256": "f412e3644e41f6aaf2cd97104f45fbe928dfef5825bb901d6455aec13aefb1a2",
+      "sha256": "41c493231315df019e6c460f36acdea6e50ba4e543dc1b250907118cf29f5bcd",
       "files": [
         {
           "path": "rust/Cargo.lock",
@@ -705,8 +705,8 @@
         {
           "path": "rust/README.md",
           "archive_entry": "badbob-playground-rust/README.md",
-          "sha256": "7de1e43010b88826ea2e4a939356c8dc9bf0482f5ccc7b8ad72b04d82c748c38",
-          "size": 7657,
+          "sha256": "4c52560b41f9a54a6521d48deca1a53d266bfde7942d15123c821dfeab270f6c",
+          "size": 7634,
           "mode": "0644"
         },
         {
@@ -826,7 +826,7 @@
     {
       "language": "go",
       "archive": "badbob-playground-go.zip",
-      "sha256": "479c8a410dc5369ed150f75837eb0241d6acee0a0c5b09985318029cac455280",
+      "sha256": "121722b7ac5048d25f47272a43f35029a3a09747bbabdcb30f8dc88d1ddc05f0",
       "files": [
         {
           "path": "go/.clang-format",
@@ -859,8 +859,8 @@
         {
           "path": "go/README.md",
           "archive_entry": "badbob-playground-go/README.md",
-          "sha256": "fea255aaae8150aeb3f866e6a4e7609556a8067b641df46ca81f5a46ee94df8a",
-          "size": 9478,
+          "sha256": "69f9ed90b7f3e5f17321371259df83f956e845f680d1dccd2b1b7fda03170ce6",
+          "size": 9455,
           "mode": "0644"
         },
         {

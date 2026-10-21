@@ -1,6 +1,6 @@
 # Public Playground code
 
-These examples are teaching material and public MIT reference code. Johan's coding preferences apply to every current and future language track.
+These examples are teaching material and public MIT reference code. The following conventions apply to every language track.
 
 - Give each function or method one clear responsibility and an honest descriptive name. Keep orchestration readable: receive input, validate it, delegate focused work.
 - Prefer early returns/throws and a flat main path. Avoid nested else chains. A small number of direct checks is clearer than artificial helpers added only to meet a numerical if limit.
@@ -18,6 +18,6 @@ These examples are teaching material and public MIT reference code. Johan's codi
 
 ## Repository provenance
 
-The six language folders are a byte-preserving export of reviewed website source ZIPs. Run `python3 scripts/verify_sources.py` before changing an export. A source change also requires a deliberate website example/guide/archive update and a newly verified `source-manifest.json`; never change hashes just to hide unexplained drift. Preserve every language MIT license and JavaScript's ONNX Runtime notices.
+The six language folders are a byte-preserving export of reviewed website source ZIPs. Run `python3 scripts/verify_sources.py` before changing an export. After an intentional source change, update and verify `source-manifest.json`; never change hashes just to hide unexplained drift. Preserve every language MIT license and JavaScript's ONNX Runtime notices.
 
-Use English for repository documentation and code identifiers. Keep environments, dependencies, models, builds, caches and temporary fixtures outside the language source trees. On Johan's machine all such writes belong on `/Volumes/DiceScoreDev`, with no internal-disk fallback. Use disposable external copies for corruption tests and preserve original projects/models.
+Use English for repository documentation and code identifiers. Keep environments, dependencies, models, build output and caches out of commits. Use disposable external copies for corruption tests and preserve original projects/models.

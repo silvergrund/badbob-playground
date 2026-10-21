@@ -1,6 +1,6 @@
 # BadBob Playground — Rust
 
-Original MIT reference code by Johan Silvergrund. Run a trusted local ONNX detector on an image or an explicitly selected camera. No model weights, tracking, recording, identity recognition or network upload are included. Dependencies and models retain their own licenses.
+MIT-licensed example code. Run a trusted local ONNX detector on an image or an explicitly selected camera. No model weights, tracking, recording, identity recognition or network upload are included. Dependencies and models retain their own licenses.
 
 ## Requirements and setup
 

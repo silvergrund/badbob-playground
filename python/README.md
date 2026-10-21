@@ -1,27 +1,20 @@
 # BadBob Playground — Python
 
-Original teaching code by Johan Silvergrund, licensed under MIT. Run a trusted local ONNX object detector against an image or an explicitly selected camera. No weights, tracking, recording or model/image upload is included. The sample sets ONNX Runtime's POSIX telemetry opt-out before import and disables runtime events before session creation. Dependencies and model weights retain their own licenses; the MIT license covers this original sample.
+MIT-licensed example code. Run a trusted local ONNX object detector against an image or an explicitly selected camera. No weights, tracking, recording or model/image upload is included. The sample sets ONNX Runtime's POSIX telemetry opt-out before import and disables runtime events before session creation. Dependencies and model weights retain their own licenses; the MIT license covers this original sample.
 
 ## Install
 
 Use CPython 3.12 with a virtual environment. A compatible newer CPython needs wheels for every pinned dependency. This sample targets OpenCV **4.x**, not its separate 5.x API. Runtime versions are NumPy 2.5.4, opencv-python 4.14.0.94 and ONNX Runtime 1.31.0. `requirements-lock.txt` constrains the full tested dependency graph; `requirements.txt` installs the runtime subset. Do not install multiple OpenCV wheel variants in the same environment. Camera mode needs a desktop GUI build; `opencv-python-headless` does not provide it.
 
-Run from the extracted package directory. Choose an external working directory for environments, caches, test fixtures and outputs. These POSIX shell commands keep them on the development volume used for this sample:
+Run these commands from this folder on macOS or Linux:
 
 ```bash
-export BADBOB_PYTHON_WORK=/Volumes/DiceScoreDev/BuildArtifacts/BadBobPlaygroundLanguages/python
-mkdir -p "$BADBOB_PYTHON_WORK/tmp" "$BADBOB_PYTHON_WORK/pip-cache"
-export TMPDIR="$BADBOB_PYTHON_WORK/tmp"
-export PIP_CACHE_DIR="$BADBOB_PYTHON_WORK/pip-cache"
-export RUFF_CACHE_DIR="$BADBOB_PYTHON_WORK/ruff-cache"
-export MYPY_CACHE_DIR="$BADBOB_PYTHON_WORK/mypy-cache"
-export PYTHONDONTWRITEBYTECODE=1
-python3.12 -m venv "$BADBOB_PYTHON_WORK/venv"
-. "$BADBOB_PYTHON_WORK/venv/bin/activate"
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-On other machines, replace the external path first. On Windows, activate the environment through its `Scripts` directory and set the equivalent environment variables. The pinned Apple Silicon wheels require an OS supported by their publishers; the tested environment is macOS with arm64 CPython 3.12. Windows/Linux installation, GUI and camera behavior still require target-platform acceptance.
+On Windows, use `py -3.12 -m venv .venv`, then `.venv\Scripts\Activate.ps1` in PowerShell before the pip command. Keep this environment for the run and test commands below.
 
 ## Exact supported model contract
 
@@ -40,7 +33,7 @@ A `.onnx` suffix is not a compatibility guarantee. Core ML `.mlmodel`/`.mlpackag
 This mode opens no camera or GUI. `--output` must name a **new** PNG. The renderer encodes first and uses exclusive creation so concurrent writers cannot overwrite an existing file. Encoding/write/close failures are reported. A failed disk write may leave a partial new file; inspect it before removing it or choosing another name.
 
 ```bash
-python -m badbob_camera --model detector.onnx --labels labels.txt --image frame.png --output "$BADBOB_PYTHON_WORK/result.png"
+python -m badbob_camera --model detector.onnx --labels labels.txt --image frame.png --output result.png
 ```
 
 Camera acquisition occurs only with `--camera`. `0` is a backend device index, not a promise about which physical device it identifies. Press Q or Escape to stop. The window close button is detected when HighGUI's backend supports a visibility property. If the initial property query is unsupported, the console explains that Q or Escape is required. After a query has confirmed support, zero, a negative/nonfinite value or a backend exception stops the loop before the next frame is drawn; an unavailable closed window is not treated as a new unsupported backend.
@@ -90,7 +83,7 @@ pyproject.toml / LICENSE / README.md
 
 ## Verify without hardware
 
-Install the pinned development tools in the same external environment, then run from this directory:
+With the same virtual environment active, run from this folder:
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -98,7 +91,7 @@ python -m unittest discover -s tests -v
 ruff check .
 ruff format --check .
 mypy badbob_camera
-python -m tests.integration "$BADBOB_PYTHON_WORK/integration"
+python -m tests.integration ./integration-tmp
 ```
 
 The synthetic test generates an original tiny ONNX graph and disposable neutral image, checks a real CPU forward, expected inverse geometry, PNG annotations, exclusive output, malformed shapes/values/labels and explicit CLI selection. Test weights and images are created only in the supplied disposable directory and removed afterward. No weights are bundled or downloaded. Unit tests race eight output writers, replace completed pairs, reject stale results during stop, verify same-worker cleanup and simulate unavailable/interrupted capture without opening a device. Window fallback tests replace only the native visibility query and create no GUI.
