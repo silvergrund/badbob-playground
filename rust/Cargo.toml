@@ -1,0 +1,11 @@
+[package]
+name = "badbob-camera"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+authors = ["Johan Silvergrund"]
+description = "BadBob's original local ONNX camera reference"
+
+[dependencies]
+opencv = { version = "=0.101.1", default-features = false, features = ["clang-runtime", "dnn", "highgui", "imgcodecs", "imgproc", "videoio"] }

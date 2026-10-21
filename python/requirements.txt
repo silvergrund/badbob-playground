@@ -1,0 +1,6 @@
+-c requirements-lock.txt
+
+# Runtime: Python 3.12+, OpenCV 4.x (not the separate 5.x API).
+numpy==2.5.4
+opencv-python==4.14.0.94
+onnxruntime==1.31.0

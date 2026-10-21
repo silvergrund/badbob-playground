@@ -1,0 +1,17 @@
+# Complete tested dependency constraints: CPython 3.12 / macOS arm64.
+# Runtime requirements install only their own subset; dev requirements add test tools.
+ast_serialize==0.13.1
+flatbuffers==25.12.19
+librt==0.16.0
+ml_dtypes==0.6.0
+mypy==2.4.0
+mypy_extensions==1.1.0
+numpy==2.5.4
+onnx==1.23.2
+onnxruntime==1.31.0
+opencv-python==4.14.0.94
+packaging==26.3
+pathspec==1.1.1
+protobuf==7.36.2
+ruff==0.17.1
+typing_extensions==4.16.0

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="referrer" content="no-referrer" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'"
+        />
+        <title>BadBob Playground · JavaScript / TypeScript</title>
+    </head>
+    <body>
+        <main>
+            <p class="eyebrow">BadBob Playground · Original MIT reference</p>
+            <h1>Local detection in your browser</h1>
+            <p>
+                Load a compatible ONNX detector and try an image first. Model files, images and
+                camera frames stay in your browser. Runtime assets come from this app's origin.
+            </p>
+            <section aria-labelledby="model-heading">
+                <h2 id="model-heading">1. Load your model</h2>
+                <p>
+                    One RGB float32 input [1,3,640,640]. One float32 output [1,4+C,N] with
+                    pixel-space center XYWH and class probabilities. No objectness or embedded NMS.
+                    Match the labels to the model's exact class order.
+                </p>
+                <div class="inputs">
+                    <label>ONNX model<input id="model" type="file" accept=".onnx" /></label>
+                    <label
+                        >UTF-8 labels, one per line<input
+                            id="labels"
+                            type="file"
+                            accept=".txt,text/plain"
+                    /></label>
+                </div>
+                <button id="load" type="button">Load model and labels</button>
+            </section>
+            <section aria-labelledby="input-heading">
+                <h2 id="input-heading">2. Choose your input</h2>
+                <label>Offline image<input id="image" type="file" accept="image/*" /></label>
+                <div class="actions">
+                    <button id="run-image" type="button" disabled>Run offline image</button>
+                    <button id="start-camera" type="button" disabled>Start camera</button>
+                    <button id="stop" type="button" disabled>Stop and release</button>
+                </div>
+                <p>
+                    Only Start camera requests video permission. No audio, recording or upload.
+                    Camera needs HTTPS or localhost and a browser with OffscreenCanvas, ImageBitmap
+                    and WebAssembly SIMD.
+                </p>
+            </section>
+            <output id="status" role="status" aria-live="polite"></output>
+            <canvas
+                id="result"
+                width="0"
+                height="0"
+                aria-label="Input image paired with its detection boxes"
+            ></canvas>
+            <details>
+                <summary>Model limits and cleanup</summary>
+                <p>
+                    Preprocessing preserves aspect ratio with rounded letterbox dimensions, padding
+                    114 and division by 255. Confidence ≥0.25; class-aware IoU threshold 0.45. Best
+                    3000 candidates, at most 300 detections. Maximum 1024 classes and 100000
+                    candidates. Label count is checked; only you can verify semantic label order.
+                </p>
+                <p>
+                    Stop closes camera tracks immediately, rejects stale results and requests
+                    session release. A running WebAssembly call cannot be interrupted cooperatively;
+                    after five seconds the app terminates its worker. Replacing a model closes the
+                    previous worker before starting another. Reload your model after stopping.
+                </p>
+                <p>
+                    Use only trusted models. This strict adapter does not support arbitrary ONNX
+                    models, Core ML files, logits, objectness, segmentation or embedded NMS.
+                </p>
+            </details>
+            <p class="licenses">
+                <a href="./notices/onnxruntime-LICENSE.txt">ONNX Runtime license</a> ·
+                <a href="./notices/onnxruntime-ThirdPartyNotices.txt">Third-party notices</a>
+            </p>
+        </main>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>

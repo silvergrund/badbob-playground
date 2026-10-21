@@ -1,0 +1,1009 @@
+{
+  "schema_version": 1,
+  "website_repository": "https://github.com/silvergrund/BadBobAstro",
+  "website_commit": "9585323e54c87d92fbcbb34acf12c26bdbbe317f",
+  "archive_directory": "public/examples",
+  "tracks": [
+    {
+      "language": "swift",
+      "archive": "badbob-playground-swift.zip",
+      "sha256": "30be9b4e0506ae9a1c45e47d1e56602ef9f275fa5b518539be8a4e545a181797",
+      "files": [
+        {
+          "path": "swift/.swift-format",
+          "archive_entry": "badbob-playground-swift/.swift-format",
+          "sha256": "05611833a43bab7b6f70473e6289287571018bc7e215ba26410d406b4a722e50",
+          "size": 237,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Info.plist",
+          "archive_entry": "badbob-playground-swift/Info.plist",
+          "sha256": "a859c3616b8c5014c0f7b4d1570f25a51687e6a23c617448f6892f743c184df4",
+          "size": 794,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/LICENSE",
+          "archive_entry": "badbob-playground-swift/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Package.swift",
+          "archive_entry": "badbob-playground-swift/Package.swift",
+          "sha256": "754a105924bf97f1b451859b051592129b6a169ee0cf0e3bd820c611fce7d843",
+          "size": 589,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/README.md",
+          "archive_entry": "badbob-playground-swift/README.md",
+          "sha256": "ab005ae15a15f527f87b526b726da630fa10d2dd1630f76278459c87f84ecfe0",
+          "size": 5211,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/BadBobPlayground/CameraWindow.swift",
+          "archive_entry": "badbob-playground-swift/Sources/BadBobPlayground/CameraWindow.swift",
+          "sha256": "abed7cd3417208043ad11e0d6e0e167a32df8b0f24a4e326d01f3786396a230b",
+          "size": 5120,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/BadBobPlayground/PlaygroundApp.swift",
+          "archive_entry": "badbob-playground-swift/Sources/BadBobPlayground/PlaygroundApp.swift",
+          "sha256": "7d1baf97676768ddce65c25f3645df0ebbb79881166d518e03f67b6151411ccc",
+          "size": 175,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/ModelOverlay/OverlayGeometry.swift",
+          "archive_entry": "badbob-playground-swift/Sources/ModelOverlay/OverlayGeometry.swift",
+          "sha256": "f816dcfdc4b862e926abd685957b446c56dead75ac947c0980835d734def28e5",
+          "size": 1248,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/CameraController.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/CameraController.swift",
+          "sha256": "d92a12d7330f6e3a818ccf353d8a83610a41d3e3b0ae4a1c4631213b20fa6635",
+          "size": 3996,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/CameraService.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/CameraService.swift",
+          "sha256": "b7289cbfda9673db3ac62eb5ed72f80f01c85c109174fe47345393975745d681",
+          "size": 5931,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/CaptureFailure.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/CaptureFailure.swift",
+          "sha256": "d59b6179dd1d65625b34248fe508092fb5ed4e9ec3d52fa263ca1c105a8c6e42",
+          "size": 1489,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/CaptureSessionMonitor.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/CaptureSessionMonitor.swift",
+          "sha256": "e511f56b29774ba5895bc0e8fc81e0763d78314757348141cb12aaf853ce3748",
+          "size": 1343,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/DetectionFrame.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/DetectionFrame.swift",
+          "sha256": "5e53d8f6b4fe1179893b7d7e3f9647a62d7c80fec9fe2d2b51504f320b132dcf",
+          "size": 483,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Sources/PlaygroundKit/VisionDetector.swift",
+          "archive_entry": "badbob-playground-swift/Sources/PlaygroundKit/VisionDetector.swift",
+          "sha256": "1decfac4858532a292c98ae332507eef41b9377f40056e301a36ba8bf93b3ac1",
+          "size": 2650,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Tests/ModelOverlayTests/CameraControllerTests.swift",
+          "archive_entry": "badbob-playground-swift/Tests/ModelOverlayTests/CameraControllerTests.swift",
+          "sha256": "5f116c8145d529c77515a00b687ec6ac2d40455bf9a7b8bc53efa6e71f7f8799",
+          "size": 4012,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Tests/ModelOverlayTests/CaptureSessionMonitorTests.swift",
+          "archive_entry": "badbob-playground-swift/Tests/ModelOverlayTests/CaptureSessionMonitorTests.swift",
+          "sha256": "f3f720dd67696e3bb67c469e8771a6b504558ed91beb37cfebc2cf2da4b075ed",
+          "size": 1913,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/Tests/ModelOverlayTests/OverlayGeometryTests.swift",
+          "archive_entry": "badbob-playground-swift/Tests/ModelOverlayTests/OverlayGeometryTests.swift",
+          "sha256": "2efec6f24aad681c5537d1ebf7f5bd24f8fb521485e8d054e0f6775da18680d7",
+          "size": 2154,
+          "mode": "0644"
+        },
+        {
+          "path": "swift/build-app.sh",
+          "archive_entry": "badbob-playground-swift/build-app.sh",
+          "sha256": "c661e3c23b4eaa667be281f1220108e351d3ec2b207f11d9614a157c7cbfcf36",
+          "size": 735,
+          "mode": "0755"
+        }
+      ]
+    },
+    {
+      "language": "cpp",
+      "archive": "badbob-playground-cpp.zip",
+      "sha256": "1535aa10f973ffcf513397a67a2559f76687a69830f8b5161b3439b7b0e8a872",
+      "files": [
+        {
+          "path": "cpp/.clang-format",
+          "archive_entry": "badbob-playground-cpp/.clang-format",
+          "sha256": "b858e125ee9f49da532bccbe6046e9c86dcce3881219b77b411d671b84fd1183",
+          "size": 299,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/CMakeLists.txt",
+          "archive_entry": "badbob-playground-cpp/CMakeLists.txt",
+          "sha256": "3ecd16f5cc0b1cf4708c8797196c051a68e25da71273d0eb97fcb869de9179bb",
+          "size": 2436,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/Info.plist",
+          "archive_entry": "badbob-playground-cpp/Info.plist",
+          "sha256": "6642161b3cffd80c2de79a528a91b3ed7c5ca8215637dd2897fd40dbbb216380",
+          "size": 435,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/LICENSE",
+          "archive_entry": "badbob-playground-cpp/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/README.md",
+          "archive_entry": "badbob-playground-cpp/README.md",
+          "sha256": "06c8cd43660e4120735f676c6de6fd80a10cb83c8a7ed657cdf2d5fbca487533",
+          "size": 7464,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/detection.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/detection.hpp",
+          "sha256": "fc0b65f4da497b72ae350f84a2a96cf703b512d6b3f7b59a7b656ef58a66ffea",
+          "size": 762,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/interfaces.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/interfaces.hpp",
+          "sha256": "db844304354ffba053296d32072a9f8772c70e6547278bf24b511a74a93c984f",
+          "size": 442,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/latest_result.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/latest_result.hpp",
+          "sha256": "5bca04274bf01a0be9f94bef8bf5cf37bb914033d58858d7f4611d96d6967ead",
+          "size": 585,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/opencv_detector.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/opencv_detector.hpp",
+          "sha256": "ce0a6bc1f3e4cab31e68a692f89c79372fbbea6c6d3b31cfcf653c9c19907dbb",
+          "size": 530,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/output.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/output.hpp",
+          "sha256": "02ed22ebb9152cefec6b14ed2cf78d030617dc39da4b7646cd2ea7564e825162",
+          "size": 268,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/runner.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/runner.hpp",
+          "sha256": "4c9cc0606107c021485c5ded84972078859a541863d696b6bf5966fd80155c5b",
+          "size": 992,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/include/badbob/window_events.hpp",
+          "archive_entry": "badbob-playground-cpp/include/badbob/window_events.hpp",
+          "sha256": "b02f1914333979111fab9163686af9d8441f352f4848f9f226488c7fe3a51bd6",
+          "size": 520,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/detection.cpp",
+          "archive_entry": "badbob-playground-cpp/src/detection.cpp",
+          "sha256": "f8b5d620c9130c3905dc57a6b72f95ac3d7160f0347c909d0b84cfff331f6a6f",
+          "size": 5044,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/main.cpp",
+          "archive_entry": "badbob-playground-cpp/src/main.cpp",
+          "sha256": "744d18dc3f21876a2758e811cafa45e1d6d038986678413b377d0e62d55c3af0",
+          "size": 7139,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/opencv_detector.cpp",
+          "archive_entry": "badbob-playground-cpp/src/opencv_detector.cpp",
+          "sha256": "16b6a99969378010f5261a66ebc010374c1cab286167d8c719590be8a056e80c",
+          "size": 3552,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/output.cpp",
+          "archive_entry": "badbob-playground-cpp/src/output.cpp",
+          "sha256": "5fda76e2a80aa7cc4ecae8ee090b4ce19a924538ef16f11e1eed19fdc903ab64",
+          "size": 1752,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/runner.cpp",
+          "archive_entry": "badbob-playground-cpp/src/runner.cpp",
+          "sha256": "f6c5f830ac1fa260590d64f15f6a0d5f30169e0c5077b8cddb4348f122e97d38",
+          "size": 1649,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/src/window_events.cpp",
+          "archive_entry": "badbob-playground-cpp/src/window_events.cpp",
+          "sha256": "c94386d1f5dd6fa34ed3efe0a6fc515bd8b970a9a9bb7da5e5d6a517ecb397db",
+          "size": 968,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/core_tests.cpp",
+          "archive_entry": "badbob-playground-cpp/tests/core_tests.cpp",
+          "sha256": "df0ba8773bdc430d66018e1f7a54d1117bb0a88e8be98025b6788f0343afc35c",
+          "size": 3250,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/integration.py",
+          "archive_entry": "badbob-playground-cpp/tests/integration.py",
+          "sha256": "253ccdea9dff2c924c8f9b420a7261b6330a0e8f5fc51b326d9feb10e14b6edf",
+          "size": 3642,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/output_tests.cpp",
+          "archive_entry": "badbob-playground-cpp/tests/output_tests.cpp",
+          "sha256": "f0e5978f3a0d10d0ca2f82f6668d1072c234bd976e6e9ca805d80143c0cbf142",
+          "size": 2673,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/runtime_tests.cpp",
+          "archive_entry": "badbob-playground-cpp/tests/runtime_tests.cpp",
+          "sha256": "56098bb61f6ea7d7c7ef7ea9c745801995241a19ef81caf2581ca6cf48ae55fe",
+          "size": 4259,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/slot_tests.cpp",
+          "archive_entry": "badbob-playground-cpp/tests/slot_tests.cpp",
+          "sha256": "a5dddc62d0a6968a2cc5c3508572332295d7c7d4698a49753a9f156745cfedb0",
+          "size": 637,
+          "mode": "0644"
+        },
+        {
+          "path": "cpp/tests/window_tests.cpp",
+          "archive_entry": "badbob-playground-cpp/tests/window_tests.cpp",
+          "sha256": "03b40fa3828c06c997abfd9b2352c8ee9067ee48af0fc321fad007178dcf7b80",
+          "size": 1715,
+          "mode": "0644"
+        }
+      ]
+    },
+    {
+      "language": "python",
+      "archive": "badbob-playground-python.zip",
+      "sha256": "45db3c8f7cd3c9d11d544e541a5cb03f5fea972294f1c5c1c9cad4a834d447f5",
+      "files": [
+        {
+          "path": "python/LICENSE",
+          "archive_entry": "badbob-playground-python/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "python/README.md",
+          "archive_entry": "badbob-playground-python/README.md",
+          "sha256": "274134d8242224253c93f920ffe1d86d2aed3e419c86fd94175ecc12edc13035",
+          "size": 11894,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/__init__.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/__init__.py",
+          "sha256": "cbd140b208df1cb299dfc5222e7ab39903a47d09b28fa0aa7a2430795ad9827f",
+          "size": 209,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/__main__.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/__main__.py",
+          "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+          "size": 48,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/cli.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/cli.py",
+          "sha256": "5f9e6cfb2a8a48481b0d20cc889fd2ac78e699c4e848ccd270d25878efe9ab46",
+          "size": 5511,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/detector.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/detector.py",
+          "sha256": "5c0e3a8a3a0eb4795a7ecf0c8ee59cecf46c05368dd30e930f438b9e7990a1d6",
+          "size": 4045,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/geometry.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/geometry.py",
+          "sha256": "0e16cd332e3a9ac0dc0d3996adf1c1334d8dbb0cde4fb9ce3c9cf61f54bb13ec",
+          "size": 4810,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/labels.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/labels.py",
+          "sha256": "31da720864a078799abb67812639b8731cd346420c33f027f4113efbd38c7331",
+          "size": 1609,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/presentation.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/presentation.py",
+          "sha256": "17b675dc20a14a83c1977b0c000b4f902450d2334b3bfba279cf6c2f7f7dd783",
+          "size": 1537,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/runner.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/runner.py",
+          "sha256": "d29a266b958eca2682847d602fab48bba1c3c5f3322afe9f4bf41559472d53a1",
+          "size": 3344,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/sources.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/sources.py",
+          "sha256": "0ebcaeb3498380a50554b30bcecc893570e48b89ca276c72856f6d6ed99fdb8e",
+          "size": 1420,
+          "mode": "0644"
+        },
+        {
+          "path": "python/badbob_camera/types.py",
+          "archive_entry": "badbob-playground-python/badbob_camera/types.py",
+          "sha256": "948f484267864533567088b996e9dffdef176ec9fa0830921b216d131f6a380c",
+          "size": 1226,
+          "mode": "0644"
+        },
+        {
+          "path": "python/pyproject.toml",
+          "archive_entry": "badbob-playground-python/pyproject.toml",
+          "sha256": "48032443669e6c3414b2ea3e4b05b4ce41c00795e80fd0c3da73fea2cd2aa001",
+          "size": 354,
+          "mode": "0644"
+        },
+        {
+          "path": "python/requirements-dev.txt",
+          "archive_entry": "badbob-playground-python/requirements-dev.txt",
+          "sha256": "8e4e380a3394b15bad8e961aeef3aeda93652e98e5d33340c8e13dce022e4889",
+          "size": 58,
+          "mode": "0644"
+        },
+        {
+          "path": "python/requirements-lock.txt",
+          "archive_entry": "badbob-playground-python/requirements-lock.txt",
+          "sha256": "5cdb46e6f2c2706578091a3483e5c73e448e9a7c6992ccb549f05fd159c1b7ce",
+          "size": 426,
+          "mode": "0644"
+        },
+        {
+          "path": "python/requirements.txt",
+          "archive_entry": "badbob-playground-python/requirements.txt",
+          "sha256": "30b05479adc57fe9648d4ab300b6bdf9a876e64d9775705b9faf530062b67ca3",
+          "size": 148,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/__init__.py",
+          "archive_entry": "badbob-playground-python/tests/__init__.py",
+          "sha256": "b733d696701546a800413863ce1de7bb20fb97a693e527728a1926ba5cb0ede3",
+          "size": 58,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/integration.py",
+          "archive_entry": "badbob-playground-python/tests/integration.py",
+          "sha256": "f84c25008324de9542c718a5ea3a41cb08426163a874fff8acbcc1a863743455",
+          "size": 4871,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/test_core.py",
+          "archive_entry": "badbob-playground-python/tests/test_core.py",
+          "sha256": "520c4f3489172774a0b95f29567b3365b73f722496a95abaa22291cb2604cae8",
+          "size": 4541,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/test_output.py",
+          "archive_entry": "badbob-playground-python/tests/test_output.py",
+          "sha256": "a8972a3b824816390195997bd7c212f41674f98457cb12827f2b6c9f954ada7b",
+          "size": 6383,
+          "mode": "0644"
+        },
+        {
+          "path": "python/tests/test_runtime.py",
+          "archive_entry": "badbob-playground-python/tests/test_runtime.py",
+          "sha256": "717295e6d8b249f4a1faa5f3ed298171b819a2e94b50d12f3e4edd81fa766f29",
+          "size": 7840,
+          "mode": "0644"
+        }
+      ]
+    },
+    {
+      "language": "javascript",
+      "archive": "badbob-playground-javascript.zip",
+      "sha256": "31ee116127a214869a2efd94793eaa958d5951b46612e634a1f62bb5ca36837b",
+      "files": [
+        {
+          "path": "javascript/.prettierignore",
+          "archive_entry": "badbob-playground-javascript/.prettierignore",
+          "sha256": "b0bca94a80846df59808ebc09892f4b1f3aa03df79dea6081038cca5bfd47564",
+          "size": 36,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/.prettierrc.json",
+          "archive_entry": "badbob-playground-javascript/.prettierrc.json",
+          "sha256": "a8c4327bef8fc03bcb3fd2471748a9503b77a4b3db7c4ac4f2c43c4eba86b7e6",
+          "size": 73,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/LICENSE",
+          "archive_entry": "badbob-playground-javascript/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/README.md",
+          "archive_entry": "badbob-playground-javascript/README.md",
+          "sha256": "f620ee2f04097a8a9b1510ed4a7dcc2a05092c987cb4540b63f6c571d9d86081",
+          "size": 13713,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/index.html",
+          "archive_entry": "badbob-playground-javascript/index.html",
+          "sha256": "9ef8ff84247b69f585527054735e47c96b274362c36eba96bc0f1e4d09dbb9eb",
+          "size": 4554,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/package-lock.json",
+          "archive_entry": "badbob-playground-javascript/package-lock.json",
+          "sha256": "6db7b9b9351fea60a7327b95cda859a20b33157698842b115bc586a9a9a6c30a",
+          "size": 71285,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/package.json",
+          "archive_entry": "badbob-playground-javascript/package.json",
+          "sha256": "b7fdebe0c461ea5d6cf23a9b0d1f0c8115bf571fe4df69e0ddac2c3f4d2bc166",
+          "size": 804,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/public/notices/onnxruntime-LICENSE.txt",
+          "archive_entry": "badbob-playground-javascript/public/notices/onnxruntime-LICENSE.txt",
+          "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+          "size": 1073,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/public/notices/onnxruntime-ThirdPartyNotices.txt",
+          "archive_entry": "badbob-playground-javascript/public/notices/onnxruntime-ThirdPartyNotices.txt",
+          "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+          "size": 338088,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/core.ts",
+          "archive_entry": "badbob-playground-javascript/src/core.ts",
+          "sha256": "9654d68b4f99f0e31b38abf8c7290a25314b125280dcdf2b3a5657552a0bd0d0",
+          "size": 6975,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/engine.ts",
+          "archive_entry": "badbob-playground-javascript/src/engine.ts",
+          "sha256": "d4cf32af55968db698aaaf891bdce4d60708269d35aff976a3f414187b5e3477",
+          "size": 3740,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/frame-source.ts",
+          "archive_entry": "badbob-playground-javascript/src/frame-source.ts",
+          "sha256": "0866fb617fd1c724eb234bda8fa0bb8039359adf0e5619a4b79b220a84e4dd2f",
+          "size": 3066,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/main.ts",
+          "archive_entry": "badbob-playground-javascript/src/main.ts",
+          "sha256": "7b21e89a38fb0fc1ae96cdf4c8ce4d4c8faa05ccfc9df90c92020238d0fddfd2",
+          "size": 8906,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/onnx-detector.ts",
+          "archive_entry": "badbob-playground-javascript/src/onnx-detector.ts",
+          "sha256": "6267a25e66ac1261bfacfd4ae2520629d483e41997abf2ae5ee48c850a064ada",
+          "size": 4950,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/protocol.ts",
+          "archive_entry": "badbob-playground-javascript/src/protocol.ts",
+          "sha256": "b7f1d34f07874e94ddeb98da5c7e950b2b180da21ba8e45484278a93733429f9",
+          "size": 2279,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/render.ts",
+          "archive_entry": "badbob-playground-javascript/src/render.ts",
+          "sha256": "d5b5828e67fc81c1e64d770c5552480bf232195ffa7dbeb9a2a05d0ef06e51e7",
+          "size": 1540,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/style.css",
+          "archive_entry": "badbob-playground-javascript/src/style.css",
+          "sha256": "cc1bc182a37b7f4994887086c011c83d5acf65680dbc5c3dc46d3e69bbf6ab67",
+          "size": 1717,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/types.ts",
+          "archive_entry": "badbob-playground-javascript/src/types.ts",
+          "sha256": "f2befab165be60d2ce8408282c7915b9bee17b575ee8363bac51776050423ba6",
+          "size": 556,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/worker-client.ts",
+          "archive_entry": "badbob-playground-javascript/src/worker-client.ts",
+          "sha256": "b2cd4b1259acb10d4f87c9081f5728938e913dd999048b8b1326d2f35e9215a0",
+          "size": 5060,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/src/worker.ts",
+          "archive_entry": "badbob-playground-javascript/src/worker.ts",
+          "sha256": "4c6ca2f77600e2caca046ef54a12a0c47886f6058f9ca83ff70e61219180f6b7",
+          "size": 2401,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/client.test.ts",
+          "archive_entry": "badbob-playground-javascript/tests/client.test.ts",
+          "sha256": "da78de56b3a2165b42c9991981b11d06d555e3ab15206c5a663888abba960f59",
+          "size": 4613,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/core.test.ts",
+          "archive_entry": "badbob-playground-javascript/tests/core.test.ts",
+          "sha256": "9081337307f530327544d5413f4b7dd3204202e1f7437eec98107aa59c01465f",
+          "size": 5060,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/engine.test.ts",
+          "archive_entry": "badbob-playground-javascript/tests/engine.test.ts",
+          "sha256": "9df75ed37e3e931c213534922d836fb33b9333009aab24b9794a668baf25d78e",
+          "size": 5149,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/model.test.ts",
+          "archive_entry": "badbob-playground-javascript/tests/model.test.ts",
+          "sha256": "05f51b79a41307948928c0d0b231466a3399a37adc67239eb59614512ca5ea92",
+          "size": 1154,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/offline.ts",
+          "archive_entry": "badbob-playground-javascript/tests/offline.ts",
+          "sha256": "0fd7394dcbd3cd26114409c7887daea8aa84171806edef2acebd39455ace150e",
+          "size": 2141,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tests/source.test.ts",
+          "archive_entry": "badbob-playground-javascript/tests/source.test.ts",
+          "sha256": "980f6bf4294ab44cec1d6b4ad6bbe3db566ad7e320fc2ed6d55d7209cebdaca5",
+          "size": 5031,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/tsconfig.json",
+          "archive_entry": "badbob-playground-javascript/tsconfig.json",
+          "sha256": "8b70051f3d8050007a8f2f4994bcf861060f8ab489c45a031a5c62d596251407",
+          "size": 663,
+          "mode": "0644"
+        },
+        {
+          "path": "javascript/vite.config.ts",
+          "archive_entry": "badbob-playground-javascript/vite.config.ts",
+          "sha256": "ac00c7d190b5f00c58ecde668149948264308d6dbbace7e109bed2d7d192d4da",
+          "size": 549,
+          "mode": "0644"
+        }
+      ]
+    },
+    {
+      "language": "rust",
+      "archive": "badbob-playground-rust.zip",
+      "sha256": "f412e3644e41f6aaf2cd97104f45fbe928dfef5825bb901d6455aec13aefb1a2",
+      "files": [
+        {
+          "path": "rust/Cargo.lock",
+          "archive_entry": "badbob-playground-rust/Cargo.lock",
+          "sha256": "ba4d915adc2dcca8c83a3ba7de3b80cc0309b92ef2ea7c5e36c82ab444655bcb",
+          "size": 9884,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/Cargo.toml",
+          "archive_entry": "badbob-playground-rust/Cargo.toml",
+          "sha256": "f8f89b2766847eb4fd2e375723e8de406197a8fe546880897192ca282752a593",
+          "size": 359,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/Info.plist",
+          "archive_entry": "badbob-playground-rust/Info.plist",
+          "sha256": "6642161b3cffd80c2de79a528a91b3ed7c5ca8215637dd2897fd40dbbb216380",
+          "size": 435,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/LICENSE",
+          "archive_entry": "badbob-playground-rust/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/README.md",
+          "archive_entry": "badbob-playground-rust/README.md",
+          "sha256": "7de1e43010b88826ea2e4a939356c8dc9bf0482f5ccc7b8ad72b04d82c748c38",
+          "size": 7657,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/build.rs",
+          "archive_entry": "badbob-playground-rust/build.rs",
+          "sha256": "6f632d287b8c21c95b4454f99e386fb6b4dfdaf0904235050e35467bd3b52ec4",
+          "size": 378,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/rustfmt.toml",
+          "archive_entry": "badbob-playground-rust/rustfmt.toml",
+          "sha256": "040afcb2c75570c243a2883372e8e1d9d53eb8029078dbbf91b4ab99dbd253bb",
+          "size": 48,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/geometry.rs",
+          "archive_entry": "badbob-playground-rust/src/geometry.rs",
+          "sha256": "577785ac438fd94e51bc1119651134ee9beed08afd4165de8459a845e86727da",
+          "size": 4634,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/labels.rs",
+          "archive_entry": "badbob-playground-rust/src/labels.rs",
+          "sha256": "94244ae5e7f2d636b9aceda199cb949f4c6dd18bbef9138be2bafa557210b5b7",
+          "size": 837,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/lib.rs",
+          "archive_entry": "badbob-playground-rust/src/lib.rs",
+          "sha256": "8d65afc074a208f911b85d2a10f35a502fa4fad954ea96a373a0c4def7f66dc3",
+          "size": 244,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/main.rs",
+          "archive_entry": "badbob-playground-rust/src/main.rs",
+          "sha256": "f8aac0a9b07e4edb9864b92c2f1cafa14461985249ed6dc9d13fe6b949c9f0ca",
+          "size": 4758,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/opencv_adapter.rs",
+          "archive_entry": "badbob-playground-rust/src/opencv_adapter.rs",
+          "sha256": "dbbf30db1b59bfaf6cf9e346c284d1a678bf9c5cbe81d62fbcaa73dacd0aa67a",
+          "size": 5467,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/output.rs",
+          "archive_entry": "badbob-playground-rust/src/output.rs",
+          "sha256": "2b18785527400b71b399db3aa23c00fbf4f2c21d6a3d79cb537d6472f6b35cb4",
+          "size": 430,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/runtime.rs",
+          "archive_entry": "badbob-playground-rust/src/runtime.rs",
+          "sha256": "c812fe6225ce839371e41423837eccc909816ef23398b2e205579a37617ee7eb",
+          "size": 4003,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/src/window.rs",
+          "archive_entry": "badbob-playground-rust/src/window.rs",
+          "sha256": "3474a25631e959878134cee79a20d3db2d218e872d25e9aaf971fa49cffe23ef",
+          "size": 2222,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/geometry.rs",
+          "archive_entry": "badbob-playground-rust/tests/geometry.rs",
+          "sha256": "b01be0a78b31510152473e7d73bc3748624ca1e8c95bfc410915194bf078726d",
+          "size": 2357,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/integration.py",
+          "archive_entry": "badbob-playground-rust/tests/integration.py",
+          "sha256": "9725148756dcb989a4bb5727142824e01228f04dd2b2ae9477a356a85ee03bdc",
+          "size": 4331,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/output.rs",
+          "archive_entry": "badbob-playground-rust/tests/output.rs",
+          "sha256": "bf68090aa20401d1ad5c36780365253749b0d1a95b8d5f77b82f513d47717501",
+          "size": 986,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/preprocess.rs",
+          "archive_entry": "badbob-playground-rust/tests/preprocess.rs",
+          "sha256": "c828a547b42a0e902eecae7e2a0c5661ca551d718b99713a97d4c92195f635b0",
+          "size": 1422,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/runtime.rs",
+          "archive_entry": "badbob-playground-rust/tests/runtime.rs",
+          "sha256": "b03af1eb38655697977b3a0ce5a8a9821b11ce73bf927046576da43e3d9891c1",
+          "size": 3224,
+          "mode": "0644"
+        },
+        {
+          "path": "rust/tests/window.rs",
+          "archive_entry": "badbob-playground-rust/tests/window.rs",
+          "sha256": "9579b394f6bf2a5a08a5e8a81a0b1fc83ac73e87d035cf28bbfda2eab865bbce",
+          "size": 3412,
+          "mode": "0644"
+        }
+      ]
+    },
+    {
+      "language": "go",
+      "archive": "badbob-playground-go.zip",
+      "sha256": "479c8a410dc5369ed150f75837eb0241d6acee0a0c5b09985318029cac455280",
+      "files": [
+        {
+          "path": "go/.clang-format",
+          "archive_entry": "badbob-playground-go/.clang-format",
+          "sha256": "b858e125ee9f49da532bccbe6046e9c86dcce3881219b77b411d671b84fd1183",
+          "size": 299,
+          "mode": "0644"
+        },
+        {
+          "path": "go/.editorconfig",
+          "archive_entry": "badbob-playground-go/.editorconfig",
+          "sha256": "970024063f19a402a1a32ec7bad1cc5c1ac3cfe1b565a7be80d903bc245accbb",
+          "size": 107,
+          "mode": "0644"
+        },
+        {
+          "path": "go/Info.plist",
+          "archive_entry": "badbob-playground-go/Info.plist",
+          "sha256": "6642161b3cffd80c2de79a528a91b3ed7c5ca8215637dd2897fd40dbbb216380",
+          "size": 435,
+          "mode": "0644"
+        },
+        {
+          "path": "go/LICENSE",
+          "archive_entry": "badbob-playground-go/LICENSE",
+          "sha256": "be085d97a9a8a5f6c3b3a01b34f565da3363f404c1a99a4ff55cfd63b58cf446",
+          "size": 1074,
+          "mode": "0644"
+        },
+        {
+          "path": "go/README.md",
+          "archive_entry": "badbob-playground-go/README.md",
+          "sha256": "fea255aaae8150aeb3f866e6a4e7609556a8067b641df46ca81f5a46ee94df8a",
+          "size": 9478,
+          "mode": "0644"
+        },
+        {
+          "path": "go/build.sh",
+          "archive_entry": "badbob-playground-go/build.sh",
+          "sha256": "61fbbc5ce196a9daf4936f56b099de6841cc42c6e6e19e045525f33a531a25a3",
+          "size": 876,
+          "mode": "0755"
+        },
+        {
+          "path": "go/format.sh",
+          "archive_entry": "badbob-playground-go/format.sh",
+          "sha256": "3dc4d8a3ade2a9dd0f6673d05b4c28631bfc73fef8d94c3bc0e22648a60872dc",
+          "size": 301,
+          "mode": "0755"
+        },
+        {
+          "path": "go/geometry.go",
+          "archive_entry": "badbob-playground-go/geometry.go",
+          "sha256": "c4e21ce054e13b2e16c8ebf143cefe50ae46ef0879e1c5a284bcc4ebd98e7308",
+          "size": 4445,
+          "mode": "0644"
+        },
+        {
+          "path": "go/geometry_test.go",
+          "archive_entry": "badbob-playground-go/geometry_test.go",
+          "sha256": "3c12bd102b95c7c10322d2779370f2b8609862b22adcd5cc2d6862c83a8c86d8",
+          "size": 2635,
+          "mode": "0644"
+        },
+        {
+          "path": "go/go.mod",
+          "archive_entry": "badbob-playground-go/go.mod",
+          "sha256": "844d3b4c2bc081b659b8ed3e365da53b306d984c8c576e8fc31f85a226c33227",
+          "size": 77,
+          "mode": "0644"
+        },
+        {
+          "path": "go/go.sum",
+          "archive_entry": "badbob-playground-go/go.sum",
+          "sha256": "4b57ea3e7bd489d6a4dd79a40c8817c13c2a4746ec714285a85e675984c0e088",
+          "size": 149,
+          "mode": "0644"
+        },
+        {
+          "path": "go/integration.py",
+          "archive_entry": "badbob-playground-go/integration.py",
+          "sha256": "fdfdf5f1dde81259a2ea717f465989578b08192ae26875e1fe4ba396f4fc7a00",
+          "size": 3923,
+          "mode": "0644"
+        },
+        {
+          "path": "go/labels.go",
+          "archive_entry": "badbob-playground-go/labels.go",
+          "sha256": "ab1c6022218a6fbca333db13111f454e847681601375e7b58364f9bb06fed4b8",
+          "size": 910,
+          "mode": "0644"
+        },
+        {
+          "path": "go/main.go",
+          "archive_entry": "badbob-playground-go/main.go",
+          "sha256": "2b9688268244a31812d47cef151bb8e99e8df4721343db9633b6aca702bdf5e2",
+          "size": 6104,
+          "mode": "0644"
+        },
+        {
+          "path": "go/opencv_adapter.go",
+          "archive_entry": "badbob-playground-go/opencv_adapter.go",
+          "sha256": "23472e0785e4b8a54165070362238059960f5d1ef20e2fbb5c3fccb52540b238",
+          "size": 6774,
+          "mode": "0644"
+        },
+        {
+          "path": "go/options_test.go",
+          "archive_entry": "badbob-playground-go/options_test.go",
+          "sha256": "959dc85dca06dbe6478fb95993131309f231d8a5157b032cf68a7bfef9a6d0c4",
+          "size": 1058,
+          "mode": "0644"
+        },
+        {
+          "path": "go/output.go",
+          "archive_entry": "badbob-playground-go/output.go",
+          "sha256": "d5121c91abd9cbcce879ed2dd227067b6e98da2e0655599d95964f15e35f27ff",
+          "size": 523,
+          "mode": "0644"
+        },
+        {
+          "path": "go/output_test.go",
+          "archive_entry": "badbob-playground-go/output_test.go",
+          "sha256": "cb42db1a59b6a0fde67d3ac75e2dbcf700c8fbd851864c7aad00107aafc0d45b",
+          "size": 984,
+          "mode": "0644"
+        },
+        {
+          "path": "go/preprocess_test.go",
+          "archive_entry": "badbob-playground-go/preprocess_test.go",
+          "sha256": "1cf0740c50f662f08519e16dec676f55755f04c9b9f6dc4bf234698b871ab2e4",
+          "size": 978,
+          "mode": "0644"
+        },
+        {
+          "path": "go/runtime.go",
+          "archive_entry": "badbob-playground-go/runtime.go",
+          "sha256": "a2cc4085561ae82f2187e489df0881b70881a8228c6d0ee3eb41238a86fff0ab",
+          "size": 3711,
+          "mode": "0644"
+        },
+        {
+          "path": "go/runtime_test.go",
+          "archive_entry": "badbob-playground-go/runtime_test.go",
+          "sha256": "ce1c81144fa13a36730ec3335fb41088a7c2f855cbeea68be1a096d153b37958",
+          "size": 3985,
+          "mode": "0644"
+        },
+        {
+          "path": "go/window.go",
+          "archive_entry": "badbob-playground-go/window.go",
+          "sha256": "540f2116c47e7c9f6f067b734fd0304662a1ca1e6c4efae42ce5a1d16e64e98e",
+          "size": 2226,
+          "mode": "0644"
+        },
+        {
+          "path": "go/window_native.cpp",
+          "archive_entry": "badbob-playground-go/window_native.cpp",
+          "sha256": "1b3786c4b408f50a4fb65d7b82aeb0a9e0616ebd83f8f4e740f182a8e9d4300e",
+          "size": 1593,
+          "mode": "0644"
+        },
+        {
+          "path": "go/window_native.h",
+          "archive_entry": "badbob-playground-go/window_native.h",
+          "sha256": "fbc681c0559cca6814c2de9a77b1eedc812456d05066a8a910b01ac079f5641a",
+          "size": 483,
+          "mode": "0644"
+        },
+        {
+          "path": "go/window_test.go",
+          "archive_entry": "badbob-playground-go/window_test.go",
+          "sha256": "416f5aba98a2547cfc74c98b8867010a90c7d713cde01d23ef0107688d2c7342",
+          "size": 2399,
+          "mode": "0644"
+        }
+      ]
+    }
+  ]
+}

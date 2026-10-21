@@ -1,0 +1,30 @@
+{
+    "name": "badbob-javascript-live-camera",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "license": "MIT",
+    "engines": {
+        "node": ">=22.12"
+    },
+    "scripts": {
+        "dev": "vite --host 127.0.0.1",
+        "check": "tsc --noEmit",
+        "test": "tsx --test tests/*.test.ts",
+        "test:offline": "tsx tests/offline.ts",
+        "build": "npm run check && vite build",
+        "preview": "vite preview --host 127.0.0.1",
+        "format": "prettier --write .",
+        "format:check": "prettier --check ."
+    },
+    "dependencies": {
+        "onnxruntime-web": "1.30.0"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.5",
+        "prettier": "3.9.10",
+        "tsx": "4.23.15",
+        "typescript": "7.0.2",
+        "vite": "8.3.4"
+    }
+}

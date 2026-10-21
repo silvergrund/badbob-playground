@@ -1,0 +1,1 @@
+{"indentation":{"spaces":4},"lineLength":100,"maximumBlankLines":1,"respectsExistingLineBreaks":true,"rules":{"UseSingleLinePropertyGetter":false,"GroupNumericLiterals":false,"OrderedImports":false,"OneVariableDeclarationPerLine":true}}
